@@ -159,6 +159,5 @@ En esta tabla se encuentra lo que pide la guía `uart-riscv.pdf` para conectar l
 
 ## Pendientes y problemas
 
-- Probar la versión de la Tang Nano 9K en placa (`fpga/prueba_grupo1_9k.v`).
 - Confirmar con el grupo 6 los pines 31 y 32 de la EEPROM en la Tang Nano 9K antes de soldar.
 - Definir con el grupo 5 el formato de la tabla de récords.

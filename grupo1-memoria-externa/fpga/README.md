@@ -8,7 +8,7 @@
 | Prueba en placa | [`prueba_grupo1.v`](prueba_grupo1.v) · [`.cst`](prueba_grupo1_25k.cst) · [`.sdc`](prueba_grupo1.sdc) | [`prueba_grupo1_9k.v`](prueba_grupo1_9k.v) · [`.cst`](prueba_grupo1_9k.cst) · [`.sdc`](prueba_grupo1_9k.sdc) |
 | Simulación de la prueba | `make sim-prueba`: 8 comprobaciones, 0 errores | `make sim-prueba-9k`: 9 comprobaciones, 0 errores |
 | Gowin (V1.9.11.03 Education) | 2344 LUT (11 %), Fmax 80,9 MHz con 50 MHz | 2325 LUT (27 %), Fmax 36,4 MHz con 27 MHz |
-| En placa | **Probada: SPI OK e I2C OK** ([video](../docs/evidencia/prueba_placa_25k.mp4)) | Pendiente de probar en la 9K |
+| En placa | **Probada: SPI OK e I2C OK** ([video](../docs/evidencia/prueba_placa_25k.mp4)) | Compilada y simulada; no se probó en placa porque no tenemos la 9K |
 ## Pines en la Tang Primer 25K
 
 | Puerto | Pin | Va a | Nota |
