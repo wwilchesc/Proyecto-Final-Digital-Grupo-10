@@ -4,6 +4,10 @@ Este documento describe paso a paso cómo integrar el periférico de joystick ba
 
 ---
 
+Video explicarivo de como integrar el Joystick en el FemtoRV32
+* **Enlace :** [![Ver video en YouTube](https://youtu.be/jBNnF0DY9W0?si=Fg-CZDROGjWK-DXC)](https://youtu.be/jBNnF0DY9W0?si=Fg-CZDROGjWK-DXC)
+
+
 ## 1. Archivos importantes para la integración
 
 Para llevar el joystick al SoC completo necesitas únicamente **el archivo Verilog propio del periférico** y realizar modificaciones puntuales en **cinco archivos** del proyecto integrado:
