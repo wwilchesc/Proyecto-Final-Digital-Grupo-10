@@ -1,13 +1,14 @@
 # Pines y restricciones del Grupo 1
 
-**Cómo se trabajó.** Primero todo se hizo para la **Tang Primer 25K** (GW5A-LV25MG121, reloj de 50 MHz), porque era la tarjeta que teníamos disponible: ahí se asignaron los pines, se compiló en Gowin y se hace la prueba en placa con video (`tang_primer_25k.cst`, `prueba_grupo1.v`). Después se pasó a la **Tang Nano 9K** (GW1NR-LV9QN88PC6/I5, reloj de 27 MHz), que es la placa del SoC, para la **versión final** (`tang_nano_9k.cst`, `prueba_grupo1_9k.v`). El RTL del grupo es el mismo en las dos: solo cambian el reloj, los pines y detalles de cada tarjeta.
+**Cómo se trabajó.** Primero todo se hizo para la **Tang Primer 25K** (GW5A-LV25MG121, reloj de 50 MHz), porque era la tarjeta que teníamos disponible: ahí se asignaron los pines, se compiló en Gowin y **se probó en placa, con video** ([resultado](#resultado-en-la-tang-primer-25k)) (`tang_primer_25k.cst`, `prueba_grupo1.v`). Después se pasó a la **Tang Nano 9K** (GW1NR-LV9QN88PC6/I5, reloj de 27 MHz), que es la placa del SoC, para la **versión final** (`tang_nano_9k.cst`, `prueba_grupo1_9k.v`). El RTL del grupo es el mismo en las dos: solo cambian el reloj, los pines y detalles de cada tarjeta.
 
 | | Tang Primer 25K (pruebas) | Tang Nano 9K (versión final) |
 | --- | --- | --- |
 | Pines del bloque | [`tang_primer_25k.cst`](tang_primer_25k.cst) | [`tang_nano_9k.cst`](tang_nano_9k.cst) |
 | Prueba en placa | [`prueba_grupo1.v`](prueba_grupo1.v) · [`.cst`](prueba_grupo1_25k.cst) · [`.sdc`](prueba_grupo1.sdc) | [`prueba_grupo1_9k.v`](prueba_grupo1_9k.v) · [`.cst`](prueba_grupo1_9k.cst) · [`.sdc`](prueba_grupo1_9k.sdc) |
 | Simulación de la prueba | `make sim-prueba`: 8 comprobaciones, 0 errores | `make sim-prueba-9k`: 9 comprobaciones, 0 errores |
-| Gowin (V1.9.11.03 Education) | 1683 LUT (8 %), Fmax 96,5 MHz con 50 MHz | 1669 LUT (20 %), Fmax 44,5 MHz con 27 MHz |
+| Gowin (V1.9.11.03 Education) | 2344 LUT (11 %), Fmax 80,9 MHz con 50 MHz | 2325 LUT (27 %), Fmax 36,4 MHz con 27 MHz |
+| En placa | **Probada: SPI OK e I2C OK** ([video](../docs/evidencia/prueba_placa_25k.mp4)) | Pendiente de probar en la 9K |
 ## Pines en la Tang Primer 25K
 
 | Puerto | Pin | Va a | Nota |
@@ -42,16 +43,24 @@ Los pines de la Flash son los que usa la definición de la tarjeta en LiteX (`li
 | SPI · MANTENER + CONTINUAR | Lee 3 bytes con MANTENER y el 4.º con CONTINUAR, sin repetir comando ni dirección | El 4.º byte es FF |
 | I2C · ACK | Cada byte enviado a la EEPROM (dirección 0x50) | ACK_IN = 0 en todos |
 | I2C · grabar y leer | Graba el byte de prueba en 0x0010 y lo lee con START repetido | Lee el byte de prueba |
+| I2C · líneas en reposo | Lee los pines SCL y SDA con el bus quieto | Informativa: las dos deben estar en 1 (si una está en 0, está en corto a GND o falta la pull-up) |
+| I2C · escaneo del bus | START, dirección de escritura y STOP para cada dirección de 0x00 a 0x7F; cuenta cuántas responden con ACK y guarda la primera | Informativa: con la 24LC256 sola responde 1, la 0x50 |
 
 El byte de prueba es 0x5A en la primera corrida y sube en uno con cada corrida, así se ve que los datos son nuevos y no quedaron de antes. Se usa el último sector de la Flash, lejos del bitstream, que está al principio.
+
+Otros detalles del secuenciador:
+
+- **Espera máxima.** Si un periférico no termina en unos 50 ms (BUSY no baja), la prueba no se queda colgada: marca esa parte como FALLA y sigue. En la línea del ACK aparece `TO` (*timeout*) en vez de `--`. Así, si SCL queda en corto a GND, el reporte sale igual y dice dónde está el problema.
+- **Repetición automática.** La prueba se repite sola cada 5 segundos con el siguiente byte (`T_REPETIR`), sin tener que presionar botones. En nuestro Dock los botones H10 y H11 no respondieron, por eso se agregó.
+- **Escaneo del bus.** Cuenta las respuestas con registros a medida que llegan, en vez de recorrer 128 bits al final; así no queda un camino combinacional largo hasta la UART y la 9K cumple tiempos.
 
 ### Conexiones y pines (`prueba_grupo1_25k.cst`)
 
 | Puerto | Pin | En el Dock |
 | --- | --- | --- |
 | `clk` | E2 | Oscilador de 50 MHz |
-| `btn_rst_n` | H11 | Botón 1: reset y nueva corrida desde cero |
-| `btn_run_n` | H10 | Botón 2: repetir la prueba con el siguiente byte |
+| `btn_rst_n` | H11 | Botón 1: reset y nueva corrida desde cero (en nuestro Dock no respondió; ver la repetición automática) |
+| `btn_run_n` | H10 | Botón 2: repetir la prueba con el siguiente byte (ídem) |
 | `uart_tx` | C3 | UART del depurador USB (aparece como puerto COM en el PC) |
 | `led[0]`, `led[1]` | E8, D7 | LEDs del Dock: SPI OK e I2C OK |
 | Flash | E6, E7, D6, E5, D5, E4 | Flash de la tarjeta (no hay que cablear nada) |
@@ -73,7 +82,7 @@ set_option -top_module prueba_grupo1 -verilog_std sysv2017 -use_mspi_as_gpio 1 -
 run all
 ```
 
-Con Gowin V1.9.11.03 Education esto genera `impl/pnr/prueba_grupo1.fs` sin errores: usa 1683 LUT (8 %) y 472 registros (3 %), y la frecuencia máxima es 96,5 MHz para un reloj de 50 MHz (`prueba_grupo1.sdc`), así que cumple tiempos. Todos los pines quedan donde dice el `.cst`.
+Con Gowin V1.9.11.03 Education esto genera `impl/pnr/prueba_grupo1.fs` sin errores: usa 2344 LUT (11 %) y 547 registros (3 %), y la frecuencia máxima es 80,9 MHz para un reloj de 50 MHz (`prueba_grupo1.sdc`), así que cumple tiempos. Todos los pines quedan donde dice el `.cst`.
 
 **Forma con ventanas**, si se prefiere:
 
@@ -81,7 +90,7 @@ Con Gowin V1.9.11.03 Education esto genera `impl/pnr/prueba_grupo1.fs` sin error
 2. En **Project → Configuration → Place & Route → Dual-Purpose Pin**, marcar *Use MSPI*, *Use CPU*, *Use READY*, *Use DONE* y *Use I2C as regular IO*.
 3. Sintetizar, hacer place & route y programar **en SRAM** (no en la Flash, para no tocar la Flash mientras se prueba).
 4. Abrir una terminal serie (PuTTY, la de Arduino o la de VS Code) en el puerto COM de la tarjeta a **115200 8N1**.
-5. Presionar el botón 1. Sale el reporte y los dos LEDs encienden si todo pasó. Presionar el botón 2 para repetir con otro byte.
+5. El reporte sale solo al arrancar y se repite cada 5 segundos con otro byte; los dos LEDs encienden si todo pasó.
 
 Si los LEDs se ven al revés (prendidos cuando debería estar apagados), poner `LED_ACTIVO_BAJO = 1` en `prueba_grupo1.v`. El JEDEC ID depende del fabricante de la Flash de la tarjeta: una Winbond W25Q64 responde EF4017.
 
@@ -95,10 +104,46 @@ Así se ve el reporte en la terminal (simulación con los modelos de la Flash y 
 [SPI] 4.o byte con MANTENER+CONTINUAR  : FF       OK
 [I2C] la EEPROM 0x50 responde ACK      : --       OK
 [I2C] grabar 5A en 0x0010 y leer       : 5A       OK
+[I2C] lineas en reposo                 : SCL=1 SDA=1
+[I2C] escaneo del bus                  : responden 01, la primera es 0x50
 RESULTADO   SPI: OK      I2C: OK
 ```
 
 Si la EEPROM no está conectada, las dos líneas del I2C dicen FALLA, el LED del I2C queda apagado y el SPI sigue funcionando; así se ve que cada parte se prueba por separado.
+
+### Resultado en la Tang Primer 25K
+
+La prueba se hizo el 29/11/2026 en la Tang Primer 25K con el Dock, la 24LC256 en una protoboard y el reporte leído por el puerto COM del depurador a 115200 baudios. **Las dos partes pasan**: el SPI con la Flash de la tarjeta y el I2C con la EEPROM.
+
+[**Ver el video (13 s)**](../docs/evidencia/prueba_placa_25k.mp4)
+
+| Montaje | Reporte en la terminal |
+| --- | --- |
+| ![Montaje de la prueba](../docs/evidencia/prueba_placa_25k_montaje.jpg) | ![Reporte por la UART](../docs/evidencia/prueba_placa_25k_reporte.jpg) |
+
+Reporte real (corrida 0x10):
+
+```
+=== Grupo 1 - memoria externa | prueba en placa | corrida #10 ===
+[SPI] JEDEC ID (0x9F)                  : 0B4017   OK
+[SPI] borrar sector 0x7FF000 (0x20)    : FFFFFF   OK
+[SPI] grabar 6A en 0x7FF000 y leer     : 6AFFFF   OK
+[SPI] 4.o byte con MANTENER+CONTINUAR  : FF       OK
+[I2C] la EEPROM 0x50 responde ACK      : --       OK
+[I2C] grabar 6A en 0x0010 y leer       : 6A       OK
+[I2C] lineas en reposo                 : SCL=1 SDA=1
+[I2C] escaneo del bus                  : responden 01, la primera es 0x50
+RESULTADO   SPI: OK      I2C: OK
+```
+
+- La Flash de la tarjeta responde **0B4017** al JEDEC ID: el fabricante es el de código 0x0B, no Winbond (que daría EF4017), y 0x17 indica 64 Mbit. Los comandos son los mismos.
+- En el video se ve cómo el byte de prueba cambia en cada corrida (0x81, 0x82…), así que los datos se escriben y se leen de verdad en las dos memorias en cada repetición.
+
+**Problemas que encontramos y cómo los resolvimos:**
+
+1. **No salía nada por la UART.** Una prueba aparte (`diag_uart.v`, que solo hace parpadear los LEDs y manda un contador) mostró que el reloj, los LEDs y la UART sí funcionaban: la prueba se quedaba esperando a un periférico que no terminaba. Se agregó la espera máxima y desde ahí el reporte siempre sale.
+2. **Los botones del Dock no respondían** (H10 y H11 se leían siempre en 1). Se agregó la repetición automática cada 5 s.
+3. **El I2C fallaba: nadie respondía en el escaneo.** Para ubicar la falla se agregaron las líneas de reposo y el escaneo, y se hicieron dos pruebas más: con las resistencias internas de la FPGA en *pull-down* (SCL y SDA seguían en 1, así que las pull-up de 4,7 kΩ sí llegaban a K4 y J4) y con SDA y SCL intercambiados en el `.cst` (seguía sin responder). Con el multímetro, el chip tenía 3,25 V entre los pines 8 y 4 y había continuidad del conector J3 a los pines 5 y 6. Con todo eso descartado, se cambió la 24LC256 por otra y respondió de inmediato en 0x50: **la primera EEPROM estaba dañada**.
 
 La versión de esta prueba para la Tang Nano 9K está en la sección siguiente.
 
@@ -146,7 +191,7 @@ set_option -top_module prueba_grupo1_9k -verilog_std sysv2017 -use_mspi_as_gpio 
 run all
 ```
 
-Con Gowin V1.9.11.03 Education compila sin errores: 1669 LUT (20 %) y 472 registros (8 %), Fmax de 44,5 MHz para el reloj de 27 MHz, y todos los pines donde dice el `.cst`. Se programa en SRAM con Gowin Programmer y el reporte sale por el puerto COM de la 9K a 115200 8N1.
+Con Gowin V1.9.11.03 Education compila sin errores: 2325 LUT (27 %) y 545 registros (9 %), Fmax de 36,4 MHz para el reloj de 27 MHz, y todos los pines donde dice el `.cst`. Se programa en SRAM con Gowin Programmer y el reporte sale por el puerto COM de la 9K a 115200 8N1.
 
 ### Para el SoC (grupo 6)
 
