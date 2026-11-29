@@ -1073,18 +1073,14 @@ module prueba_grupo1_9k #(
     reg  [31:0] r0, r1, r2, r3, r4, r5, r6;
     reg         to_spi, to_i2c;             // un periferico no termino a tiempo
     reg  [31:0] wcnt;                       // lecturas de STATUS en la espera actual
-    reg  [127:0] scan;                      // escaneo del bus I2C: 1 = la direccion respondio ACK
-
-    // Cuantas direcciones respondieron y cual es la primera
+    // Escaneo del bus I2C: se cuentan las direcciones que responden con ACK
+    // y se guarda la primera (el escaneo va de 0x00 a 0x7F, asi que la
+    // primera que responde es la mas baja). Se lleva con registros que se
+    // actualizan en cada respuesta, para no tener logica combinacional
+    // larga entre el escaneo y el reporte.
     reg  [7:0]  nresp;
     reg  [6:0]  primera;
     wire [7:0]  primera8 = {1'b0, primera};
-    integer     q;
-    always @(*) begin
-        nresp = 8'd0; primera = 7'd0;
-        for (q = 127; q >= 0; q = q - 1)
-            if (scan[q]) begin nresp = nresp + 8'd1; primera = q[6:0]; end
-    end
 
     wire ok_id     = (r0[23:0] != 24'h000000) && (r0[23:0] != 24'hFFFFFF);
     wire ok_borrar = (r1[23:0] == 24'hFFFFFF);
@@ -1125,7 +1121,7 @@ module prueba_grupo1_9k #(
             mem_addr <= 0; mem_wdata <= 0; mem_wmask <= 0; mem_rstrb <= 1'b0;
             ridx <= 0; tx_go <= 1'b0; tx_byte <= 8'h20;
             r0 <= 0; r1 <= 0; r2 <= 0; r3 <= 0; r4 <= 0; r5 <= 0; r6 <= 0;
-            to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; scan <= 128'd0;
+            to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; nresp <= 8'd0; primera <= 7'd0;
         end else begin
             mem_wmask <= 4'b0000;
             mem_rstrb <= 1'b0;
@@ -1134,7 +1130,7 @@ module prueba_grupo1_9k #(
                 S_INICIO: begin
                     if (cnt == T_INICIO) begin
                         cnt <= 0; pc <= 0; r4 <= 0; r5 <= 0; mostrar <= 1'b0;
-                        to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; scan <= 128'd0;
+                        to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; nresp <= 8'd0; primera <= 7'd0;
                         st  <= S_FETCH;
                     end else cnt <= cnt + 1;
                 end
@@ -1176,7 +1172,10 @@ module prueba_grupo1_9k #(
                             if (!mem_rdata[0]) begin            // BUSY = 0
                                 if (i_dest == 3'd4) r4 <= r4 | (mem_rdata & i_data);
                                 if (i_dest == 3'd5) r5 <= r5 | (mem_rdata & i_data);
-                                if (i_dest == 3'd7 && !mem_rdata[1]) scan[i_data[6:0]] <= 1'b1;
+                                if (i_dest == 3'd7 && !mem_rdata[1]) begin
+                                    if (nresp == 8'd0) primera <= i_data[6:0];
+                                    nresp <= nresp + 8'd1;
+                                end
                                 wcnt <= 0;
                                 pc <= pc + 1;
                             end else if (wcnt == T_ESPERA) begin // no termino: se marca y se sigue
@@ -1213,7 +1212,7 @@ module prueba_grupo1_9k #(
                     if (run_press || (T_REPETIR != 0 && cnt == T_REPETIR)) begin
                         cnt <= 0;
                         run <= run + 1; pc <= 0; r4 <= 0; r5 <= 0; mostrar <= 1'b0;
-                        to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; scan <= 128'd0;
+                        to_spi <= 1'b0; to_i2c <= 1'b0; wcnt <= 0; nresp <= 8'd0; primera <= 7'd0;
                         st  <= S_FETCH;
                     end
                 end
