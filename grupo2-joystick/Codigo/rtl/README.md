@@ -344,8 +344,6 @@ Este sección reúne la evidencia de verificación del controlador `perip_joysti
 
 ## 6. Videos de Funcionamiento en Hardware Real
 
-> Reemplaza los enlaces o rutas de ejemplo por los URLs de tus videos (YouTube, Google Drive, video subido al repositorio o release) y agrega una breve descripción de lo que se observa en cada grabación.
-
 ### Video 1 — Lectura de los bits de ejes X/Y y el pulsador SW
 * **Enlace :** [![Ver video en YouTube](https://youtube.com/shorts/XooOwVK_s9I?si=4kVZroBxlKVF1-6w)](https://youtube.com/shorts/XooOwVK_s9I?si=4kVZroBxlKVF1-6w)
 * **Descripción de la prueba:**
