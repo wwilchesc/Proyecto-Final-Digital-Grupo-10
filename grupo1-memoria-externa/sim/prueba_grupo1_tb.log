@@ -7,6 +7,8 @@ VCD info: dumpfile prueba_grupo1_tb.vcd opened for output.
 [SPI] 4.o byte con MANTENER+CONTINUAR  : FF       OK   
 [I2C] la EEPROM 0x50 responde ACK      : --       OK   
 [I2C] grabar 5A en 0x0010 y leer       : 5A       OK   
+[I2C] lineas en reposo                 : SCL=1 SDA=1
+[I2C] escaneo del bus                  : responden 01, la primera es 0x50
 RESULTADO   SPI: OK      I2C: OK   
 == Corrida 0
 ok    LEDs {I2C, SPI} = 0x00000003
@@ -22,6 +24,8 @@ ok    JEDEC ID leido = 0x00ef4017
 [SPI] 4.o byte con MANTENER+CONTINUAR  : FF       OK   
 [I2C] la EEPROM 0x50 responde ACK      : --       OK   
 [I2C] grabar 5B en 0x0010 y leer       : 5B       OK   
+[I2C] lineas en reposo                 : SCL=1 SDA=1
+[I2C] escaneo del bus                  : responden 01, la primera es 0x50
 RESULTADO   SPI: OK      I2C: OK   
 == Corrida 1
 ok    LEDs {I2C, SPI} = 0x00000003
