@@ -1,0 +1,346 @@
+Info: Using uarch 'gowin' for device 'GW1NR-LV9QN88PC6/I5'
+
+Info: Cell O_psram_ck[0] not found
+Info: Cell O_psram_ck[1] not found
+Info: Cell O_psram_ck_n[0] not found
+Info: Cell O_psram_ck_n[1] not found
+Info: Cell O_psram_cs_n[0] not found
+Info: Cell O_psram_cs_n[1] not found
+Info: Cell O_psram_reset_n[0] not found
+Info: Cell O_psram_reset_n[1] not found
+Info: Cell IO_psram_dq[0] not found
+Info: Cell IO_psram_dq[1] not found
+Info: Cell IO_psram_dq[2] not found
+Info: Cell IO_psram_dq[3] not found
+Info: Cell IO_psram_dq[4] not found
+Info: Cell IO_psram_dq[5] not found
+Info: Cell IO_psram_dq[6] not found
+Info: Cell IO_psram_dq[7] not found
+Info: Cell IO_psram_dq[8] not found
+Info: Cell IO_psram_dq[9] not found
+Info: Cell IO_psram_dq[10] not found
+Info: Cell IO_psram_dq[11] not found
+Info: Cell IO_psram_dq[12] not found
+Info: Cell IO_psram_dq[13] not found
+Info: Cell IO_psram_dq[14] not found
+Info: Cell IO_psram_dq[15] not found
+Info: Cell IO_psram_rwds[0] not found
+Info: Cell IO_psram_rwds[1] not found
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:1, MUX2_LU7:15, MUX2_LUT6:7, MUX2_LUT5:147
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 190 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0x16ebe269
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:      17/    276     6%
+Info: 	                LUT4:    1794/   8640    20%
+Info: 	              OSER16:       0/     80     0%
+Info: 	              IDES16:       0/     80     0%
+Info: 	            IOLOGICI:       0/    276     0%
+Info: 	            IOLOGICO:       0/    276     0%
+Info: 	           MUX2_LUT5:     229/   4320     5%
+Info: 	           MUX2_LUT6:      41/   2160     1%
+Info: 	           MUX2_LUT7:      17/   1080     1%
+Info: 	           MUX2_LUT8:       1/   1080     0%
+Info: 	                 ALU:     348/   6480     5%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:     673/   6480    10%
+Info: 	           RAM16SDP4:      32/    270    11%
+Info: 	               BSRAM:      18/     26    69%
+Info: 	              ALU54D:       0/     10     0%
+Info: 	     MULTADDALU18X18:       0/     10     0%
+Info: 	        MULTALU18X18:       0/     10     0%
+Info: 	        MULTALU36X18:       0/     10     0%
+Info: 	           MULT36X36:       0/      5     0%
+Info: 	           MULT18X18:       0/     20     0%
+Info: 	             MULT9X9:       0/     40     0%
+Info: 	              PADD18:       0/     20     0%
+Info: 	               PADD9:       0/     40     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	                 OSC:       0/      1     0%
+Info: 	                rPLL:       0/      2     0%
+Info: 	           FLASH608K:       0/      1     0%
+Info: 	                BUFG:       0/     22     0%
+Info: 	                DQCE:       0/     24     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	               DHCEN:       0/     24     0%
+Info: 	              CLKDIV:       0/      8     0%
+Info: 	             CLKDIV2:       0/     16     0%
+Info: 	           MIPI_IBUF:       0/     22     0%
+Info: 	           MIPI_OBUF:       0/     20     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 1259 cells, random placement wirelen = 55602.
+Info:     at initial placer iter 0, wirelen = 1374
+Info:     at initial placer iter 1, wirelen = 1289
+Info:     at initial placer iter 2, wirelen = 1165
+Info:     at initial placer iter 3, wirelen = 1218
+Info: Running main analytical placer, max placement attempts per cell = 1258491.
+Info:     at iteration #1, type ALL: wirelen solved = 1153, spread = 11235, legal = 18602; time = 0.26s
+Info:     at iteration #2, type ALL: wirelen solved = 1857, spread = 12392, legal = 17118; time = 0.21s
+Info:     at iteration #3, type ALL: wirelen solved = 1967, spread = 10808, legal = 16032; time = 0.22s
+Info:     at iteration #4, type ALL: wirelen solved = 2265, spread = 10467, legal = 16755; time = 0.22s
+Info:     at iteration #5, type ALL: wirelen solved = 2732, spread = 11083, legal = 17000; time = 0.21s
+Info:     at iteration #6, type ALL: wirelen solved = 2717, spread = 11387, legal = 16306; time = 0.20s
+Info:     at iteration #7, type ALL: wirelen solved = 3190, spread = 10289, legal = 15531; time = 0.19s
+Info:     at iteration #8, type ALL: wirelen solved = 3582, spread = 9971, legal = 14532; time = 0.20s
+Info:     at iteration #9, type ALL: wirelen solved = 4032, spread = 10362, legal = 13869; time = 0.19s
+Info:     at iteration #10, type ALL: wirelen solved = 4368, spread = 10631, legal = 13983; time = 0.18s
+Info:     at iteration #11, type ALL: wirelen solved = 4675, spread = 9496, legal = 15063; time = 0.20s
+Info:     at iteration #12, type ALL: wirelen solved = 4706, spread = 9467, legal = 15864; time = 0.21s
+Info:     at iteration #13, type ALL: wirelen solved = 4788, spread = 9944, legal = 15972; time = 0.19s
+Info:     at iteration #14, type ALL: wirelen solved = 4855, spread = 10557, legal = 16917; time = 0.21s
+Info: HeAP Placer Time: 3.57s
+Info:   of which solving equations: 1.09s
+Info:   of which spreading cells: 0.14s
+Info:   of which strict legalisation: 1.83s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 89, wirelen = 13869
+Info:   at iteration #5: temp = 0.000000, timing cost = 28, wirelen = 10640
+Info:   at iteration #10: temp = 0.000000, timing cost = 28, wirelen = 10004
+Info:   at iteration #15: temp = 0.000000, timing cost = 26, wirelen = 9742
+Info:   at iteration #20: temp = 0.000000, timing cost = 26, wirelen = 9520
+Info:   at iteration #25: temp = 0.000000, timing cost = 25, wirelen = 9412
+Info:   at iteration #26: temp = 0.000000, timing cost = 25, wirelen = 9397 
+Info: SA placement time 9.49s
+
+Info: Max frequency for clock 'soc.clk': 82.83 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 24964,  25543) |**+
+Info: [ 25543,  26122) |********+
+Info: [ 26122,  26701) |*+
+Info: [ 26701,  27280) |+
+Info: [ 27280,  27859) |*+
+Info: [ 27859,  28438) |*********+
+Info: [ 28438,  29017) |+
+Info: [ 29017,  29596) | 
+Info: [ 29596,  30175) |*+
+Info: [ 30175,  30754) |***********+
+Info: [ 30754,  31333) |*******************************+
+Info: [ 31333,  31912) |******************************************+
+Info: [ 31912,  32491) |************************************************************ 
+Info: [ 32491,  33070) |*****************************+
+Info: [ 33070,  33649) |*********************+
+Info: [ 33649,  34228) |**********************************+
+Info: [ 34228,  34807) |**************************+
+Info: [ 34807,  35386) |********************+
+Info: [ 35386,  35965) |***********************+
+Info: [ 35965,  36544) |*************************************************+
+Info: Checksum: 0xe4b67b43
+Info: Routing globals...
+Info:     'soc.clk' net was routed using global resources only.
+Info:     'soc.mem_addr[5]' is routed using segments.
+Info:     'soc.mem_addr[7]' is routed using segments.
+Info:     'soc.mem_addr[4]' is routed using segments.
+Info:     'soc.mem_addr[2]' is routed using segments.
+Info:     'soc.mem_addr[6]' is routed using segments.
+Info:     'soc.mem_addr[3]' is routed using segments.
+Info:     'soc.mem_addr[12]' is routed using segments.
+Info:     'soc.memory.wmask_LUT3_F_I1_LUT4_I2_F' is routed using segments.
+Info:     'soc.cpu.aluReg_DFFE_Q_CE' is routed using segments.
+Info:     'soc.cpu.registerFile.1.9_WRE_LUT2_F_I1_LUT4_F_I3_LUT4_F_I3[4]' is routed using segments.
+Info:     'soc.cpu.PC_DFFRE_Q_23_D_LUT3_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_1_I1_LUT3_I2_F_LUT4_I3_F[0]' is routed using segments.
+Info:     'soc.cpu.instr_DFFE_Q_12_D[1]' is routed using segments.
+Info:     'soc.cpu.PC_DFFRE_Q_23_D_LUT3_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_1_I1_LUT3_I2_F[1]' is routed using segments.
+Info:     'soc.cpu.Bimm[1]' is routed using segments.
+Info:     'soc.cpu.Jimm[12]' is routed using segments.
+Info:     'soc.display.datapath.plane_DFFRE_Q_CE_LUT2_F_I1_LUT2_I1_F[1]' is routed using segments.
+Info:     'soc.mem_addr[13]' is routed using segments.
+Info:     'soc.cpu.aluShamt_LUT4_I3_F_MUX2_LUT5_I0_O[4]' is routed using segments.
+Info:     'soc.cpu.PC_DFFRE_Q_23_D_LUT3_F_I0_ALU_SUM_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_COUT_ALU_CIN_SUM_ALU_SUM_1_I1[1]' is routed using segments.
+Info:     'soc.cpu.PC_DFFRE_Q_23_D_LUT3_F_I0[1]' is routed using segments.
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 7390 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       14        803 |   14   803 |      6415|       0.57       0.57|
+Info:       2000 |       14       1687 |    0   884 |      5415|       0.65       1.22|
+Info:       3000 |       14       2598 |    0   911 |      4415|       0.74       1.96|
+Info:       4000 |       22       3482 |    8   884 |      3424|       0.90       2.86|
+Info:       5000 |       52       4343 |   30   861 |      2474|       1.04       3.90|
+Info:       6000 |       85       5199 |   33   856 |      1524|       1.24       5.14|
+Info:       7000 |      166       6011 |   81   812 |       662|       1.63       6.78|
+Info:       7841 |      251       6693 |   85   682 |         0|       1.66       8.44|
+Info: Routing complete.
+Info: Router1 time 8.44s
+Info: Checksum: 0x3790121e
+
+Info: Critical path report for clock 'soc.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.46  0.46 Source soc.cpu.rs1_DFFE_Q_31.Q
+Info:    routing  1.44  1.89 Net soc.cpu.PC_DFFRE_Q_23_D_LUT3_F_I0_ALU_SUM_COUT_ALU_CIN_SUM_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I3_F[0] (3,12) -> (5,8)
+Info:                          Sink soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.I0
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:97.15-97.18
+Info:      logic  0.96  2.85 Source soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM.COUT
+Info:    routing  0.00  2.85 Net soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM_ALU_SUM_COUT (5,8) -> (5,8)
+Info:                          Sink soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  2.91 Source soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.91 Net soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT_CIN (5,8) -> (5,8)
+Info:                          Sink soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  2.97 Source soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  2.97 Net soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_CIN (5,8) -> (5,8)
+Info:                          Sink soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.02 Source soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.02 Net soc.display.ctrl_mmio.addr_LUT3_F_1_I2_ALU_SUM_COUT (5,8) -> (5,8)
+Info:                          Sink soc.display.addr_LUT3_F_7_I2_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.08 Source soc.display.addr_LUT3_F_7_I2_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  3.08 Net soc.display.addr_LUT3_F_7_I2_ALU_SUM_CIN (5,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_7_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.14 Source soc.display.addr_LUT3_F_7_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.14 Net soc.display.addr_LUT3_F_7_I2_ALU_SUM_COUT (6,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_8_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.19 Source soc.display.addr_LUT3_F_8_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.19 Net soc.display.addr_LUT3_F_8_I2_ALU_SUM_COUT (6,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_6_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.25 Source soc.display.addr_LUT3_F_6_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.25 Net soc.display.addr_LUT3_F_6_I2_ALU_SUM_COUT (6,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_4_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.31 Source soc.display.addr_LUT3_F_4_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.31 Net soc.display.addr_LUT3_F_4_I2_ALU_SUM_COUT (6,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_3_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.37 Source soc.display.addr_LUT3_F_3_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.37 Net soc.display.addr_LUT3_F_3_I2_ALU_SUM_COUT (6,8) -> (6,8)
+Info:                          Sink soc.display.addr_LUT3_F_2_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.42 Source soc.display.addr_LUT3_F_2_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.42 Net soc.display.addr_LUT3_F_2_I2_ALU_SUM_COUT (6,8) -> (7,8)
+Info:                          Sink soc.display.addr_LUT3_F_I2_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.06  3.48 Source soc.display.addr_LUT3_F_I2_ALU_SUM.COUT
+Info:    routing  0.00  3.48 Net soc.display.addr_LUT3_F_I2_ALU_SUM_COUT (7,8) -> (7,8)
+Info:                          Sink soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT.CIN
+Info:                          Defined in:
+Info:                               rtl/femtorv32_quark.v:211.43-212.62
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/arith_map.v:57.7-63.5
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_sim.v:1033.25-1033.29
+Info:      logic  0.56  4.04 Source soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT.SUM
+Info:    routing  1.12  5.16 Net soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT_SUM[2] (7,8) -> (7,16)
+Info:                          Sink soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I2.I2
+Info:                          Defined in:
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.82  5.99 Source soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I2.F
+Info:    routing  0.89  6.88 Net soc.display.addr_LUT3_F_5_I2_ALU_SUM_CIN_ALU_COUT_SUM_LUT4_I2_F[1] (7,16) -> (6,17)
+Info:                          Sink soc.keyboard.held1_DFFRE_Q_4_D_LUT2_I0_1_F_MUX2_LUT5_O_I1_LUT4_F.I1
+Info:                          Defined in:
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  1.10  7.98 Source soc.keyboard.held1_DFFRE_Q_4_D_LUT2_I0_1_F_MUX2_LUT5_O_I1_LUT4_F.F
+Info:    routing  0.00  7.98 Net soc.keyboard.held1_DFFRE_Q_4_D_LUT2_I0_1_F_MUX2_LUT5_O_I1 (6,17) -> (6,17)
+Info:                          Sink soc.keyboard.held1_DFFRE_Q_4_D_LUT2_I0_1_F_MUX2_LUT5_O.I1
+Info:                          Defined in:
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_map.v:151.13-151.15
+Info:      logic  0.50  8.48 Source soc.keyboard.held1_DFFRE_Q_4_D_LUT2_I0_1_F_MUX2_LUT5_O.O
+Info:    routing  1.85  10.33 Net soc.keyboard.d_out_DFFRE_Q_23_D_LUT4_F_I1[2] (6,17) -> (6,17)
+Info:                          Sink soc.keyboard.d_out_DFFRE_Q_31_D_LUT4_F.I2
+Info:                          Defined in:
+Info:                               /home/felipon/gitPackages/digital-logic-design-tools/oss-cad-suite-2026-07-24/lib/../share/yosys/gowin/cells_map.v:130.20-130.21
+Info:      logic  0.82  11.15 Source soc.keyboard.d_out_DFFRE_Q_31_D_LUT4_F.F
+Info:    routing  0.00  11.15 Net soc.keyboard.d_out_DFFRE_Q_31_D (6,17) -> (6,17)
+Info:                          Sink soc.keyboard.d_out_DFFRE_Q_31.D
+Info:      setup  0.40  11.55 Source soc.keyboard.d_out_DFFRE_Q_31.D
+Info: 6.25 ns logic, 5.30 ns routing
+
+Info: Max frequency for clock 'soc.clk': 86.60 MHz (PASS at 27.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 25490,  26022) |*+
+Info: [ 26022,  26554) |***** 
+Info: [ 26554,  27086) |**+
+Info: [ 27086,  27618) | 
+Info: [ 27618,  28150) | 
+Info: [ 28150,  28682) |**********+
+Info: [ 28682,  29214) |*******+
+Info: [ 29214,  29746) |*************************************+
+Info: [ 29746,  30278) |****************+
+Info: [ 30278,  30810) |******************************************+
+Info: [ 30810,  31342) |************************************************************ 
+Info: [ 31342,  31874) |********************************************* 
+Info: [ 31874,  32406) |************************* 
+Info: [ 32406,  32938) |**************************************** 
+Info: [ 32938,  33470) |**************************************** 
+Info: [ 33470,  34002) |****************************************+
+Info: [ 34002,  34534) |*********************************** 
+Info: [ 34534,  35066) |***************************************+
+Info: [ 35066,  35598) |************************************************************ 
+Info: [ 35598,  36130) |********+
+
+Info: Program finished normally.
