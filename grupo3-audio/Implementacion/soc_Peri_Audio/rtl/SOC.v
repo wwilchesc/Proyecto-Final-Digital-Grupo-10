@@ -15,7 +15,7 @@
 //   0x0040_xxxx  chip0  UART
 //   0x0041_xxxx  chip1  LIBRE  <-- Semana 2: aquí va su periférico GPIO
 //   0x0042_xxxx  chip2  Multiplicador
-//   0x0043_xxxx  chip3  LIBRE
+//   0x0047_xxxx  chip3  Audio I2S
 //   0x0044_xxxx  chip4  LIBRE
 //   0x0045_xxxx  chip5  LIBRE
 //   cualquier otra      RAM (en la práctica, 0x0000_0000 a 0x0000_7FFF)
