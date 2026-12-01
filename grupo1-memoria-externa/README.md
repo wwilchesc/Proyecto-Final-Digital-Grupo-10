@@ -2,6 +2,8 @@
 
 Controladores de las memorias externas de la consola y la persistencia de los récords.
 
+> **Para el grupo 6 (integración):** todo lo necesario para conectar el periférico al SoC está en [`integracion/`](integracion/): el Verilog, los pines de la Tang Nano 9K, las funciones en C, el video de la prueba y la lista de componentes con la alimentación.
+
 ## Integrantes
 
 - Wilman Santiago Felipe Wilches Cristiano
@@ -156,6 +158,7 @@ En esta tabla se encuentra lo que pide la guía `uart-riscv.pdf` para conectar l
 | 25/11/2026 | Nota sobre el registro de fase del SPI (realimentación del informe 4) en `rtl/README.md`: probamos moverlo al datapath (órdenes `fase_cmd`, `fase_dat`, `fase_sig` y bandera `falta_fase`) y dio el mismo resultado, 53 comprobaciones sin errores y los mismos tiempos ciclo a ciclo. Lo dejamos en el control porque `fase` marca la secuencia de la transacción y así coincide con el flujo, el ASMD y el diagrama de bloques ya entregados |
 | 29/11/2026 | Prueba en placa en la Tang Primer 25K: **SPI OK e I2C OK** ([video](docs/evidencia/prueba_placa_25k.mp4)). La Flash de la tarjeta responde 0B4017 al JEDEC ID, y la 24LC256 graba y devuelve el byte de prueba en cada corrida. Para llegar ahí se agregó a `fpga/prueba_grupo1.v` (y a la versión de la 9K) una espera máxima para que la prueba no se cuelgue si un periférico no termina, la repetición automática cada 5 s porque los botones del Dock no respondieron, y dos líneas nuevas en el reporte: el nivel de SCL y SDA en reposo y un escaneo del bus I2C. Con eso, pruebas con pull-down y con SDA y SCL intercambiados, y medidas con multímetro, se vio que la primera EEPROM estaba dañada; con otra respondió en 0x50. Detalles en [`fpga/README.md`](fpga/README.md#resultado-en-la-tang-primer-25k) |
 | 29/11/2026 | El escaneo del I2C cuenta las respuestas con registros a medida que llegan: con 128 bits recorridos al final, la 9K quedaba en 22,8 MHz y no cumplía los 27 MHz. Ahora la 25K compila con 2344 LUT (11 %) y Fmax de 80,9 MHz, y la 9K con 2325 LUT (27 %) y Fmax de 36,4 MHz; las dos simulaciones siguen pasando (8 y 9 comprobaciones, 0 errores) |
+| 30/11/2026 | Carpeta [`integracion/`](integracion/) para el grupo 6, con solo lo necesario: los 7 archivos de Verilog, `tang_nano_9k.cst`, `spi_flash.h` e `i2c_eeprom.h`, y un README con el video, cómo funciona el código, los registros, cómo instanciarlo en el SoC, los pines y los componentes (alimentación a 3,3 V desde la tarjeta, 24LC256, dos pull-ups de 4,7 kΩ y un condensador de 100 nF) |
 
 ## Pendientes y problemas
 
