@@ -131,6 +131,10 @@ Desde `Implementacion/soc_Peri_Audio/`:
 - `make config BOARD=tangnano9k`: configura la FPGA
 - `make terminal BOARD=tangnano9k`: abre la terminal serial (salir con `Ctrl-a Ctrl-x`)
 
+### Cómo usar los sonidos
+
+Registros, lista de los 16 sonidos, uso desde C y volumen con GAIN: [guía del SoC de audio](Implementacion/soc_Peri_Audio/README.md).
+
 ## Vídeo en funcionamiento
 Para poder ingresar a verlo es necesario el correo institucional
 https://drive.google.com/file/d/12AzDFxNpKnVORy1SYgoXwIZbvYvQOBfl/view?usp=sharing
