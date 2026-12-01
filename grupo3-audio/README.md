@@ -131,6 +131,10 @@ Desde `Implementacion/soc_Peri_Audio/`:
 - `make config BOARD=tangnano9k`: configura la FPGA
 - `make terminal BOARD=tangnano9k`: abre la terminal serial (salir con `Ctrl-a Ctrl-x`)
 
+## Vídeo en funcionamiento
+Para poder ingresar a verlo es necesario el correo institucional
+https://drive.google.com/file/d/12AzDFxNpKnVORy1SYgoXwIZbvYvQOBfl/view?usp=sharing
+
 ## Carpetas reservadas
 
 - `rtl/` y `sim/` en la raíz de `grupo3-audio` solo contienen `.gitkeep`. El código vigente está en `Implementacion/soc_Peri_Audio/`.
