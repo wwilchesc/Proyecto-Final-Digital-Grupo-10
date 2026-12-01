@@ -14,6 +14,28 @@ Esta guía explica cómo reproducir los sonidos desde un programa en C. Todos lo
 | `rtl/SOC.v`, `rtl/chip_select.v` | Conexión del periférico con el FemtoRV |
 | `boards/tangnano9k/tangnano9k.cst` | Asignación de pines |
 
+## Dónde está la integración
+
+Los enlaces apuntan a la versión del código en el commit `e510990`. Si el código cambia, hay que actualizarlos.
+
+| Archivo | Líneas | Qué hay |
+| --- | --- | --- |
+| `rtl/SOC.v` | [34–37](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/SOC.v#L34-L37) | Salidas I2S del módulo `SOC` |
+| `rtl/SOC.v` | [71](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/SOC.v#L71) | Señal de selección `cs_audio` |
+| `rtl/SOC.v` | [78](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/SOC.v#L78) | Cable de lectura `audio_dout` |
+| `rtl/SOC.v` | [86](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/SOC.v#L86) | `audio_dout` entra al decodificador |
+| `rtl/SOC.v` | [145–162](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/SOC.v#L145-L162) | Instancia del periférico `per_audio` |
+| `rtl/chip_select.v` | [27](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/chip_select.v#L27) | Dirección `0x0047_xxxx` |
+| `rtl/chip_select.v` | [34](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/chip_select.v#L34) | Valor de `cs` para el audio |
+| `rtl/chip_select.v` | [44](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/chip_select.v#L44) | Activación de `cs` con esa dirección |
+| `rtl/chip_select.v` | [56](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/rtl/chip_select.v#L56) | Dato de lectura hacia el procesador |
+| `firmware/soc.h` | [89–95](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/firmware/soc.h#L89-L95) | Dirección y bits del registro |
+| `firmware/soc.h` | [97–108](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/firmware/soc.h#L97-L108) | Funciones `audio_play`, `audio_stop` y `audio_is_playing` |
+| `boards/tangnano9k/top_tangnano9k.v` | [20–23](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/boards/tangnano9k/top_tangnano9k.v#L20-L23) | Puertos físicos `bclk`, `lrck` y `sdin` |
+| `boards/tangnano9k/top_tangnano9k.v` | [40–42](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/boards/tangnano9k/top_tangnano9k.v#L40-L42) | Conexión de esos puertos con el SoC |
+| `boards/tangnano9k/tangnano9k.cst` | [37–45](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/boards/tangnano9k/tangnano9k.cst#L37-L45) | Asignación de pines |
+| `Makefile` | [49](https://github.com/wwilchesc/Proyecto-Final-Digital-Grupo-10/blob/e51099034965bbaefc1700c29339e99592012b5e/grupo3-audio/Implementacion/soc_Peri_Audio/Makefile#L49) | Incluye los `rtl/perip_*.v` en la compilación |
+
 ## Conexión del MAX98357A
 
 | Pin del módulo | Conectar a |
