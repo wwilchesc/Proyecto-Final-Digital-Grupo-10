@@ -400,21 +400,21 @@ flowchart TD
     D7 -- Sí --> O6(["valid=1; start_req=0"]) --> S0
 ```
 Despues de esto podemos construir l tabla de transferencias:
-| Estado | Condición | Transferencias | Siguiente |
+| Estado actual | Condición | Transferencias (además de regla global de tick) | Siguiente |
 |---|---|---|---|
-| `S_IDLE` | `enable ∨ start_req ∨ ch≠0` | `mcp_cs_n←0; n←0; tick←0; mcp_mosi←tx_w[23]` | `S_SETUP` |
-| `S_IDLE` | si no | — | `S_IDLE` |
-| `S_SETUP` | `tick_done=0` | `tick←tick+1` | `S_SETUP` |
-| `S_SETUP` | `tick_done=1` | `tick←0` | `S_BIT` |
-| `S_BIT` | `tick_done=0` | `tick←tick+1` | `S_BIT` |
-| `S_BIT` | `tick_done=1 ∧ mcp_sck=0` | `mcp_sck←1; rx←{rx[22:0],mcp_miso}; n←n+1; tick←0` | `S_BIT` |
-| `S_BIT` | `tick_done=1 ∧ mcp_sck=1 ∧ n<24` | `mcp_sck←0; mcp_mosi←tx_w[23−n]; tick←0` | `S_BIT` |
-| `S_BIT` | `tick_done=1 ∧ mcp_sck=1 ∧ n=24` | `mcp_sck←0; mcp_cs_n←1; tick←0` | `S_END` |
-| `S_END` | `tick_done=0` | `tick←tick+1` | `S_END` |
-| `S_END` | `tick_done=1` | `j1x/j1y/j2x/j2y←rx[9:0] (según ch); ch←ch+1; tick←0` | `S_GAP` |
-| `S_GAP` | `tick_done=0` | `tick←tick+1` | `S_GAP` |
-| `S_GAP` | `tick_done=1 ∧ ch≠0` | `tick←0` | `S_IDLE` |
-| `S_GAP` | `tick_done=1 ∧ ch=0` | `valid←1; start_req←0; tick←0` | `S_IDLE` |
+| `S_IDLE` | `!req` | CS=1, SCK=0 | `S_IDLE` |
+| `S_IDLE` | `req` | CS=0, SCK=0, n=0, MOSI=tx_w[23] | `S_SETUP` |
+| `S_SETUP` | `!tick_done` | Conservar SPI | `S_SETUP` |
+| `S_SETUP` | `tick_done` | Conservar SPI | `S_BIT` |
+| `S_BIT` | `!tick_done` | Conservar SPI | `S_BIT` |
+| `S_BIT` | `tick_done && !mcp_sck` | SCK=1; rx={rx[22:0],mcp_miso}; n=n+1 | `S_BIT` |
+| `S_BIT` | `tick_done && mcp_sck && n!=24` | SCK=0; MOSI=tx_w[23-n] | `S_BIT` |
+| `S_BIT` | `tick_done && mcp_sck && n==24` | SCK=0 | `S_END` |
+| `S_END` | `!tick_done` | CS=1 | `S_END` |
+| `S_END` | `tick_done` | CS=1; guardar rx[9:0] en eje según ch; ch=ch+1 módulo 4 | `S_GAP` |
+| `S_GAP` | `!tick_done` | Conservar SPI | `S_GAP` |
+| `S_GAP` | `tick_done && ch!=0` | Conservar valid y start_req | `S_IDLE` |
+| `S_GAP` | `tick_done && ch==0` | valid=1; start_req=0 | `S_IDLE` |
 
 ## 3.4 Diagramas y Archivos Adjuntos
 
