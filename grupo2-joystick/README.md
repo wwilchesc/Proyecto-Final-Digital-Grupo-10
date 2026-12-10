@@ -337,25 +337,22 @@ El módulo se compone de cuatro sub-bloques funcionales diseñados para operar d
 ## 3.2 Clasificación control/datapath
 Ahora vamos a presentar la separación del periférico en dos partes: el **datapath** que es el encargado de guardar y mover los datos y la **unidad de control** (La maquina de estados), esta decide que se hace en cada momento.
 
-|Elemento|Parte|Función|
-|---|---|---|
-| Divisor `tick` y comparación `tick_done = (tick == clkdiv − 1)` | Datapath | Es el encargado de contar los ciclos de 27 MHz y da un ¨tick¨ o un pulso de corta duración cada medio periodo del reloj del SPI `mcp_sck` |
-| Registro `CLKDIV` (`clkdiv`) | Datapath | Guarda el divisor (10 despues del reset)
-| Contador de pulsos `n` y comparación `n == 24` | Datapath | Lleva la cuenta de los 24 pulsos|
-| Palabra de transmisión `tx_w` (24 bits) | Datapath | Arma la trama con el canal: `{8'h01, 1'b1, 1'b0, ch, 4'b0000, 8'h00}`. En cada bajada sale el bit `tx_w[23 − n]` por `mcp_mosi` |
-| Registro de recepción `rx` (10 bits) | Datapath | En cada subida corre sus bits y mete el que llega por `mcp_miso` |
-| Contador de canal `ch` (2 bits) | Datapath | Recorre `CH0` a `CH3` |
-| `j1x`, `j1y`, `j2x`, `j2y` (10 bits, reset 512) | Datapath | Guardan el último valor de cada canal (registros `J1_X`, `J1_Y`, `J2_X`, `J2_Y`) |
-| `mcp_sck` | Datapath | Reloj SPI hacia el ADC. Marca el ritmo: en cada pulso viaja un bit en cada sentido |
-| `mcp_cs_n` | Datapath | *Chip Select*, activo en bajo (por eso la "_n"). En 0 el ADC escucha; al subir termina la lectura |
-| `mcp_mosi` | Datapath | *Master Out, Slave In*: lleva el comando de la FPGA al ADC |
-| `mcp_miso` | Datapath | *Master In, Slave Out*: trae el resultado del ADC, del bit de más peso al de menos |
-| Sincronizador de botones (`btn_ff1`, `btn_ff2`) | Datapath | El botón puede cambiar en cualquier momento; con dos flip-flops la FPGA siempre lo lee como un 0 o un 1 claro. `buttons = ~btn_ff2`, así 1 = presionado |
-| Multiplexor de lectura (`addr[4:0]`) | Datapath | Pone en `d_out` el registro que pide el procesador |
-| FSM (`S_IDLE`, `S_SETUP`, `S_BIT`, `S_END`, `S_GAP`) | **Control** | Lleva la secuencia de cada lectura |
-| Bits `enable` y `start_req` de `CTRL` | Control | `ENABLE`: barrido continuo. `START`: un solo barrido, se borra solo |
-| Bit `valid` de `STATUS` | Control | Indica que ya se completó un barrido y los ejes no son los 512 del reset |
-| `busy` | Control | Vale 1 cuando la FSM no está en `S_IDLE` |
+| Recurso | Clasificación | Ancho | Función |
+|---|---|---:|---|
+| `st` y lógica de siguiente estado | Control | 3 | Secuencia SPI |
+| `enable`, `start_req` | Interfaz MMIO/control | 1 cada uno | Solicitud de barrido |
+| `busy` | Control | 1 | `st != S_IDLE` |
+| `valid` | Registro de estado | 1 | Se activa al completar el primer barrido, permanece hasta reset |
+| `clkdiv`, `tick` | Datapath | 8 cada uno | Base temporal |
+| `n` | Datapath | 5 | Cuenta flancos ascendentes, 0–24 |
+| `ch` | Datapath | 2 | Selección de canal módulo 4 |
+| `tx_w` | Datapath combinacional | 24 | Construcción del comando; no es un registro TX |
+| `rx` | Datapath | 24 | Desplazamiento de MISO; resultado en `rx[9:0]` |
+| `j1x`, `j1y`, `j2x`, `j2y` | Datapath | 10 cada uno | Último resultado de cada canal |
+| `mcp_cs_n`, `mcp_sck`, `mcp_mosi` | Datapath | 1 cada uno | Salidas SPI registradas |
+| `mcp_miso` | Entrada del datapath | 1 | Datos recibidos |
+| `btn_ff1`, `btn_ff2`, `buttons` | Datapath | 2 cada uno | Sincronización e inversión de botones |
+| Decodificador de escritura y MUX de lectura, `d_out` | Interfaz MMIO | 32 para `d_out` | Configuración y lectura registrada |
  
 Órdenes que manda la FSM al datapath:
  
