@@ -375,32 +375,28 @@ Estados:
 - `S_GAP`: medio periodo más con `mcp_cs_n` arriba; aquí se decide si el barrido terminó.
 Como la primera subida de `mcp_sck` llega un medio periodo después de salir de `S_SETUP`, entre la bajada de `mcp_cs_n` y ese flanco pasan dos medios periodos. Lo mismo pasa con `mcp_cs_n` en alto. Los dos superan con holgura `t_SUCS` = 100 ns y `t_CSH` = 270 ns.
 
-```mermaid
 flowchart TD
-    S0["S_IDLE<br/>busy=0, mcp_cs_n=1, mcp_sck=0"]
-    S1["S_SETUP<br/>espera t_SUCS"]
-    S2["S_BIT<br/>24 pulsos"]
-    S3["S_END<br/>mcp_cs_n=1"]
-    S4["S_GAP<br/>espera t_CSH"]
-    S0 --> D0{"enable o start_req<br/>o ch distinto de 0"}
-    D0 -- no --> S0
-    D0 -- sí --> O0(["mcp_cs_n ← 0, n ← 0, tick ← 0<br/>mcp_mosi ← tx_w[23]"]) --> S1
+    S0["S_IDLE"] --> D0{"req"}
+    D0 -- No --> O0(["CS=1; SCK=0"]) --> S0
+    D0 -- Sí --> O1(["CS=0; SCK=0; n=0; MOSI=tx_w[23]"]) --> S1["S_SETUP"]
     S1 --> D1{"tick_done"}
-    D1 -- no --> O3(["tick ← tick+1"]) --> S2
-    D2 -- sí --> D3{"mcp_sck"}
-    D3 -- 0 --> O4(["mcp_sck ← 1, rx ← {rx[22:0], mcp_miso}<br/>n ← n+1, tick ← 0"]) --> S2
-    D3 -- 1 --> D4{"n = 24"}
-    D4 -- no --> O5(["mcp_sck ← 0, mcp_mosi ← tx_w[23−n]<br/>tick ← 0"]) --> S2
-    D4 -- sí --> O6(["mcp_sck ← 0, mcp_cs_n ← 1<br/>tick ← 0"]) --> S3
+    D1 -- No --> S1
+    D1 -- Sí --> S2["S_BIT"]
+    S2 --> D2{"tick_done"}
+    D2 -- No --> S2
+    D2 -- Sí --> D3{"mcp_sck = 0"}
+    D3 -- Sí --> O2(["SCK=1; desplazar rx; n=n+1"]) --> S2
+    D3 -- No --> D4{"n = 24"}
+    D4 -- No --> O3(["SCK=0; MOSI=tx_w[23-n]"]) --> S2
+    D4 -- Sí --> O4(["SCK=0"]) --> S3["S_END: CS=1"]
     S3 --> D5{"tick_done"}
-    D5 -- no --> O7(["tick ← tick+1"]) --> S3
-    D5 -- sí --> O8(["j1x/j1y/j2x/j2y ← rx[9:0] (según ch)<br/>ch ← ch+1, tick ← 0"]) --> S4
+    D5 -- No --> S3
+    D5 -- Sí --> O5(["Guardar rx[9:0] según ch; ch=ch+1"]) --> S4["S_GAP"]
     S4 --> D6{"tick_done"}
-    D6 -- no --> O9(["tick ← tick+1"]) --> S4
-    D6 -- sí --> D7{"ch = 0"}
-    D7 -- no --> O10(["tick ← 0"]) --> S0
-    D7 -- sí --> O11(["valid ← 1, start_req ← 0<br/>tick ← 0"]) --> S0
- ```
+    D6 -- No --> S4
+    D6 -- Sí --> D7{"ch = 0"}
+    D7 -- No --> S0
+    D7 -- Sí --> O6(["valid=1; start_req=0"]) --> S0
 Despues de esto podemos construir l tabla de transferencias:
 | Estado | Condición | Transferencias | Siguiente |
 |---|---|---|---|
