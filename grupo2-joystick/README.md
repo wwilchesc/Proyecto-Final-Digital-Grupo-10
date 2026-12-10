@@ -375,6 +375,7 @@ Estados:
 - `S_GAP`: medio periodo más con `mcp_cs_n` arriba; aquí se decide si el barrido terminó.
 Como la primera subida de `mcp_sck` llega un medio periodo después de salir de `S_SETUP`, entre la bajada de `mcp_cs_n` y ese flanco pasan dos medios periodos. Lo mismo pasa con `mcp_cs_n` en alto. Los dos superan con holgura `t_SUCS` = 100 ns y `t_CSH` = 270 ns.
 
+```mermaid
 flowchart TD
     S0["S_IDLE"] --> D0{"req"}
     D0 -- No --> O0(["CS=1; SCK=0"]) --> S0
@@ -397,6 +398,7 @@ flowchart TD
     D6 -- Sí --> D7{"ch = 0"}
     D7 -- No --> S0
     D7 -- Sí --> O6(["valid=1; start_req=0"]) --> S0
+```
 Despues de esto podemos construir l tabla de transferencias:
 | Estado | Condición | Transferencias | Siguiente |
 |---|---|---|---|
