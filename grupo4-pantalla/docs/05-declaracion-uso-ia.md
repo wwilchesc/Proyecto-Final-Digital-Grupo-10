@@ -8,7 +8,6 @@ Se utilizó **ChatGPT (OpenAI)** como herramienta de apoyo para:
 2. Comparar el marcaje observado con referencias técnicas publicadas de HUB75E, paneles 64×64 P2.5 y Tang Nano 9K.
 3. Formular una matriz inicial de riesgos eléctricos, temporales y de integración; registrar la aclaración posterior del equipo: el rótulo corresponde a dos contactos, `C` y `NC`.
 4. Preparar borradores de documentación técnica, planificación y criterios de prueba para revisión humana.
-5. Señalar explícitamente las limitaciones de la evidencia disponible y las verificaciones pendientes.
 
 **No** se utilizó IA para afirmar que se ejecutaron pruebas físicas, simulaciones o mediciones. **No** se ha desarrollado ni verificado RTL del periférico como parte de esta fase documental. Los diagramas detallados, el código, las formas de onda y los resultados de prueba están pendientes.
 
