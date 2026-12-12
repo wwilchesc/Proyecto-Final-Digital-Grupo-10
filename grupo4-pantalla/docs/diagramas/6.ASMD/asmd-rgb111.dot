@@ -1,0 +1,38 @@
+digraph ASMD {
+graph [rankdir=TB, bgcolor="white", pad="0.25", label="G4 · ASMD RGB111 · PLANES=1", labelloc=t, fontsize=18, fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#edf3f9", color="#36536e", fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#34495e"];
+reset [label="RESET\nS_READ; OE_core=1\nCLK=LAT=0", fillcolor="#e6e4f2"];
+read [label="S_READ · T1\nLectura síncrona de RAM"];
+wait [label="S_WAIT · T2\nload_rgb = 1"];
+bits [label="S_BITS · T3\nCLK ← 1"];
+clk1 [label="S_CLK1 · T4\nCLK ← 0"];
+clk0 [label="S_CLK0\n¿col_last?", shape=diamond, style=filled, fillcolor="#fff4d9"];
+inc [shape=ellipse, fillcolor="#dcefe4", label="T5 · inc_col"];
+lat1 [label="S_LAT1 · T7\nLAT ← 0; clr_col"];
+lat0 [label="S_LAT0 · T8\nload_addr"];
+addr [label="S_ADDR · T9\nOE_core ← 0; clr_timer"];
+show [label="S_SHOW\n¿timer_done?", shape=diamond, style=filled, fillcolor="#fff4d9"];
+tim [shape=ellipse, fillcolor="#dcefe4", label="T10 · inc_timer"];
+blank [label="S_BLANK\n¿row_last?", shape=diamond, style=filled, fillcolor="#fff4d9"];
+row [shape=ellipse, fillcolor="#dcefe4", label="T12 · inc_row; clr_col"];
+end [shape=ellipse, fillcolor="#dcefe4", label="T14 · frame_done=1\nclr_row; clr_col; clr_plane"];
+reset -> read;
+read -> wait [label=""];
+wait -> bits [label=""];
+bits -> clk1 [label=""];
+clk1 -> clk0 [label=""];
+clk0 -> inc [shape=ellipse, fillcolor="#dcefe4", label="No"];
+inc -> read [label=""];
+clk0 -> lat1 [label="Sí · T6: OE_core=1; LAT=1"];
+lat1 -> lat0 [label=""];
+lat0 -> addr [label=""];
+addr -> show [label=""];
+show -> tim [shape=ellipse, fillcolor="#dcefe4", label="No"];
+tim -> show [label=""];
+show -> blank [label="Sí · T11: OE_core=1"];
+blank -> row [shape=ellipse, fillcolor="#dcefe4", label="No"];
+blank -> end [shape=ellipse, fillcolor="#dcefe4", label="Sí"];
+row -> read [label=""];
+end -> read [label=""];
+}

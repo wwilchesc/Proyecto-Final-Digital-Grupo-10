@@ -1,0 +1,61 @@
+digraph Flujo {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="G4 - Flujo de barrido RGB111",
+        fontname="DejaVu Sans",
+        fontsize=20,
+        pad=.3
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#edf3f9",
+        fontname="DejaVu Sans",
+        fontsize=11
+    ];
+
+    edge [fontname="DejaVu Sans", fontsize=10];
+
+    inicio [label="Reset", shape=oval];
+    init [label="row = 0\ncol = 0"];
+    leer [label="Leer dos pixeles RGB111"];
+    rgb [label="Preparar R1,G1,B1\nR2,G2,B2"];
+    clk [label="Generar pulso CLK"];
+
+    dc [label="col == 63?", shape=diamond,
+        fillcolor="#fff4d9"];
+
+    ic [label="col = col + 1"];
+    lat [label="Generar pulso LAT\ncol = 0"];
+    addr [label="hub_addr = row"];
+    oe0 [label="OE_core = 0\ntimer = 0"];
+    dt [label="timer == T_BASE?", shape=diamond,
+        fillcolor="#fff4d9"];
+
+    it [label="timer = timer + 1"];
+    oe1 [label="OE_core = 1"];
+
+    dr [label="row == 31?", shape=diamond,
+        fillcolor="#fff4d9"];
+
+    ir [label="row = row + 1\ncol = 0"];
+    fd [label="frame_done = 1\nFin del barrido",
+        fillcolor="#dcefe4"];
+
+    inicio -> init -> leer -> rgb -> clk -> dc;
+    dc -> ic [label="No"];
+    ic -> leer;
+    dc -> lat [label="Si"];
+    lat -> addr -> oe0 -> dt;
+    dt -> it [label="No"];
+    it -> dt;
+    dt -> oe1 [label="Si"];
+    oe1 -> dr;
+    dr -> ir [label="No"];
+    ir -> leer;
+    dr -> fd [label="Si"];
+    fd -> init;
+}

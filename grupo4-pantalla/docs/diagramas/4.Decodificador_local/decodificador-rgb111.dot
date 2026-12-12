@@ -1,0 +1,67 @@
+digraph MMIO {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        labelloc=t,
+        label="G4 - Decodificacion MMIO RGB111",
+        fontname="DejaVu Sans",
+        fontsize=20,
+        pad=.3
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#edf3f9",
+        fontname="DejaVu Sans",
+        fontsize=11
+    ];
+
+    edge [fontname="DejaVu Sans", fontsize=10];
+
+    soc [label="SoC\nDecodificador global externo"];
+
+    subgraph cluster_perip {
+        label="perip_hub75.v"; labeljust=l; fontsize=13; margin=20; labeljust=l; fontsize=13; margin=20;
+        style="rounded,dashed";
+
+        bus [label="addr[15:0], d_in[31:0]\nrd, wr, cs_fb, cs_ctrl"];
+
+        vf [label="Validación de framebuffer\n0x0048xxxx\ncs_fb && !cs_ctrl\nwr && !rd && !busy && !rst\naddr[15:14] == 0\naddr[1:0] == 0"];
+
+        vc [label="Validación de control\n0x004Cxxxx\ncs_ctrl && !cs_fb\naddr[15:5] == 0"];
+
+        fb [label="framebuffer_rgb111\nwaddr = addr[13:2]\nwdata = d_in[2:0]"];
+
+        subgraph cluster_ctrl {
+            label="perip_hub75_ctrl.v"; labeljust=l; fontsize=13; margin=20; labeljust=l; fontsize=13; margin=20;
+            style="rounded";
+
+            dec [label="Decodificador local\naddr[4:0]\nbus_read = cs && rd && !wr\nbus_write = cs && wr && !rd"];
+
+            control [label="CONTROL - 0x00\nLectura / Escritura\nDISPLAY_EN / START\nSTART se lee como 0\nSTART se lee como 0"];
+            status [label="STATUS - 0x04\nSolo lectura\nDISPLAY_EN, BUSY,\nDONE, FRONT_VALID"];
+            frames [label="FRAMES - 0x08\nSolo lectura\nContador de barridos"];
+
+            mux [label="MUX de lectura registrado\n32 bits\n0 sin lectura valida"];
+
+            dec -> control [label="rd_control / wr_control"];
+            dec -> status [label="rd_status"];
+            dec -> frames [label="rd_frames"];
+
+            control -> mux;
+            status -> mux;
+            frames -> mux;
+        }
+
+        bus -> vf;
+        bus -> vc;
+        vf -> fb [label="we"];
+        vc -> dec [label="sel_ctrl"];
+    }
+
+    salida [label="Respuesta al SoC\nd_out[31:0]"];
+
+    soc -> bus;
+    mux -> salida;
+}

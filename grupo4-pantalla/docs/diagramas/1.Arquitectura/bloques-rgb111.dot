@@ -1,0 +1,33 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad=.22, nodesep=.75, ranksep=.85, splines=polyline, labelloc=t, label="G4 · Arquitectura del periférico HUB75E RGB111", fontname="DejaVu Sans", fontsize=20];
+ node [shape=box, style="rounded", fontname="DejaVu Sans", fontsize=12, margin=".18,.12", color="#263238"];
+ edge [fontname="DejaVu Sans Mono", fontsize=10, color="#263238", arrowsize=.65];
+ bus [label="SoC\nBus MMIO"];
+ subgraph cluster_perip {
+ label="perip_hub75.v · clk común; rst en control y datapath"; fontsize=13; fontname="DejaVu Sans"; color="#607d8b"; style="rounded,dashed"; margin=20;
+ adapt [label="Selección y\nvalidación de accesos"];
+ ctrl [label="perip_hub75_ctrl\nCONTROL / STATUS / FRAMES\nSTART / BUSY / DONE\nFRONT_VALID / disp_bank"];
+ fb [label="framebuffer_rgb111\nmem_top: 4096 × 3\nmem_bot: 4096 × 3\nDos fotogramas completos"];
+ expand [label="Expansión combinacional\n0 → 0x00; 1 → 0xFF\nSin memoria adicional"];
+ dp [label="hub75_datapath\ncol, row, timer, RGB, addr\nPLANES=1; plane=0"];
+ fsm [label="hub75_control\nFSM de diez estados\nSin recorrido de planos"];
+ {rank=same; ctrl; fb;}
+ {rank=same; dp; fsm;}
+ adapt -> ctrl [label="sel_ctrl, rd, wr\naddr[4:0], d_in[31:0]"];
+ adapt -> fb [label="we, waddr[11:0]\nwdata[2:0]"];
+ ctrl -> adapt [label="busy", constraint=false, minlen=2];
+ ctrl -> fb [label="disp_bank (1)\nwr_bank = ~disp_bank", constraint=false];
+ fb -> expand [label="pix_top, pix_bot\n3 bits c/u"];
+ expand -> dp [label="2 × 24 bits\n(compatibilidad RTL)"];
+ dp -> fb [label="fb_addr_top/bot\n12 bits c/u", constraint=false];
+ fsm:nw -> dp:sw [label="Órdenes"];
+ dp:se -> fsm:ne [label="Condiciones", constraint=false];
+ fsm -> ctrl [label="frame_done\nhub_oe_core", constraint=false];
+ }
+ panel [label="Panel HUB75E\n64 × 64"];
+ bus -> adapt [label="cs_fb, cs_ctrl, rd, wr\naddr[15:0], d_in[31:0]"];
+ ctrl -> bus [label="d_out[31:0]", constraint=false];
+ dp -> panel [label="RGB1 (3) + RGB2 (3)\nhub_addr[4:0]"];
+ fsm -> panel [label="hub_clk, hub_lat"];
+ ctrl -> panel [label="hub_oe\n(máscara MMIO)", constraint=false];
+}
