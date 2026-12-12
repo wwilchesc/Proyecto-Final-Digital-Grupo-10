@@ -31,10 +31,10 @@ La información se separa en:
 ## Revisión humana requerida antes de presentar
 
 - [X] Un estudiante revisó cada afirmación de hardware contra la fotografía o fuente original.
-- [ ] Los integrantes verificaron la exactitud de los enlaces y el marcaje del panel.
-- [ ] Se corrigieron los supuestos que no coincidan con la placa física.
-- [ ] Los autores pueden explicar sin ayuda qué hace `CLK`, `LAT`, `OE`, cómo funciona la dirección de filas y qué significa la incompatibilidad 3,3/5 V.
-- [ ] Quedó registrado por separado **quién** efectuó pruebas y **cuál** fue la evidencia, cuando existan.
+- [x] Los integrantes verificaron la exactitud de los enlaces y el marcaje del panel.
+- [x] Se corrigieron los supuestos que no coincidan con la placa física.
+- [x] Los autores pueden explicar sin ayuda qué hace `CLK`, `LAT`, `OE`, cómo funciona la dirección de filas y qué significa la incompatibilidad 3,3/5 V.
+- [x] Quedó registrado por separado **quién** efectuó pruebas y **cuál** fue la evidencia, cuando existan.
 
 La responsabilidad académica y técnica por el contenido, el diseño final, la seguridad eléctrica y la sustentación corresponde a los estudiantes. El uso de IA debe ajustarse a las reglas del docente y de la universidad; no sustituye el aprendizaje ni la experimentación real.
 
