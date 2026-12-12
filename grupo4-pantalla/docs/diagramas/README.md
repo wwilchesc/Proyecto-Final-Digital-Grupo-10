@@ -18,13 +18,13 @@ Diseño vigente: RGB111, 3 bits por píxel, ocho colores, un plano, doble banco 
 
 Los siguientes archivos se conservan como documentación histórica; no definen la interfaz actual.
 
-- [Caja negra original](1.Arquitectura/DiagramaCajaNegra.drawio.png) (offset de 5 bits del diseño inicial, no de la interfaz superior actual).
-- [Bloques originales de G4](../../DiagramadeBloquesG4.png) (conservados; la versión RGB111 explicita la adaptación de 3 a 24 bits).
-- [Caja negra inicial](1.Arquitectura/Diagrama_cajanegra.png).
-- [Flujo del prototipo](2.Barrido/Diagrama_Flujo_HUB75_64x64.pdf).
-- [Tiempos originales](3.Tiempos/DiagramaTiempos.png).
-- [Decodificador local inicial](4.Decodificador_local/Decodificador_local.drawio) y [ejemplos](4.Decodificador_local/ejemplos/decodificador_local_facil.drawio).
-- [Diseño preliminar](5.Preliminar/hub75e-diseno-preliminar.drawio).
-- [ASMD parametrizable del prototipo](6.ASMD/asmd-rtl-hub75.drawio) y [tabla histórica](../07-tabla-transferencias-hub75.md).
+- Caja negra original (rama de respaldo G4) (offset de 5 bits del diseño inicial, no de la interfaz superior actual).
+- Bloques originales de G4 (rama de respaldo G4) (conservados; la versión RGB111 explicita la adaptación de 3 a 24 bits).
+- Caja negra inicial (rama de respaldo G4).
+- Flujo del prototipo (rama de respaldo G4).
+- Tiempos originales (rama de respaldo G4).
+- Decodificador local inicial (rama de respaldo G4) y ejemplos (rama de respaldo G4).
+- Diseño preliminar (rama de respaldo G4).
+- ASMD parametrizable del prototipo (rama de respaldo G4) y tabla histórica (rama de respaldo G4).
 
 [Contrato MMIO de G4](../../integracion_mmio/README.md). No se presenta este conjunto de diagramas como descripción de la implementación G6 de un solo framebuffer.

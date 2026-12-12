@@ -95,10 +95,14 @@ El panel requiere alimentación externa adecuada y masa común con la FPGA. El p
 - [ASMD RGB111](docs/diagramas/6.ASMD/06.asmd-rgb111.md) y [tabla de transferencias](docs/07-tabla-transferencias-rgb111.md).
 - [Temporización RGB111 y handshake](docs/diagramas/3.Tiempos/README-rgb111.md).
 - [Identificación y conexión del panel](docs/06-pinout-fotografiado.md); queda por confirmar eléctricamente el contacto serigrafiado NC/D.
-- [Prototipos anteriores](Prueba_de_funcionamiento/), [video UART](Prueba_Video_en_pantalla/) y [SoC experimental G4](Prueba_juego_pantalla/): antecedentes, no la fuente del periférico definitivo.
+- [Prototipos anteriores](Prueba_de_funcionamiento/), video UART (rama de respaldo G4) y SoC experimental G4 (rama de respaldo G4): antecedentes, no la fuente del periférico definitivo.
 
 La simulación del periférico se reproduce con `cd integracion_mmio && make sim`. El informe E6 registró PASS del periférico y del SoC experimental con CPU. La síntesis aislada de G4 reportó dos DPB; el cierre temporal del SoC definitivo debe comprobarse por separado.
 
 ## Distinción respecto de G6
 
 Esta documentación describe el RTL de G4, no el bitstream de la consola integrada. G6 contiene un framebuffer único con escrituras directas de `present()` y no implementa el intercambio START/BUSY/DONE de G4. La configuración de barrido del bitstream de demostración se debe identificar antes de modificar G6.
+
+## Historial del desarrollo
+
+Las pruebas intermedias y los diagramas sustituidos se conservan en la rama `respaldo/g4-entregable`. Esta carpeta presenta el entregable RGB111 de G4. El resultado PASS corresponde a simulación del periférico, no a validación física de G6.

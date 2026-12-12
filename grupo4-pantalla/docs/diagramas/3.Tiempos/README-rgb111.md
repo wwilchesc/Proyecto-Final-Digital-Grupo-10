@@ -21,4 +21,4 @@ La figura de la raíz representa **T_BASE=8**, última columna y pareja 31, con 
 
 Con T_BASE=1024 por defecto y clk=27 MHz: intervalo visible de 1025 ciclos ≈ 37,96 µs. Una pareja requiere 64×5+3+1025+1=1349 ciclos; 32 parejas requieren 43 168 ciclos ≈ 1,599 ms (625,46 barridos/s nominales del núcleo, sin medición física). OE del panel puede permanecer alto por reset, DISPLAY_EN=0 o FRONT_VALID=0.
 
-El testbench fija T_BASE=8 y clk=100 MHz: la fase visible del núcleo dura 9 ciclos, 90 ns. La otra [figura histórica](DiagramaTiempos.png) también usa T_BASE=8, pero no muestra el intercambio. Para G4, el pulso frame_done no depende de START; DONE cambia únicamente al completar una solicitud pendiente. Véase el [diagrama MMIO](../7.MMIO/Integracion_MMIO_HUB75E_diagramas.drawio).
+El testbench fija T_BASE=8 y clk=100 MHz: la fase visible del núcleo dura 9 ciclos, 90 ns. La otra figura histórica (rama de respaldo G4) también usa T_BASE=8, pero no muestra el intercambio. Para G4, el pulso frame_done no depende de START; DONE cambia únicamente al completar una solicitud pendiente. Véase el [diagrama MMIO](../7.MMIO/Integracion_MMIO_HUB75E_diagramas.drawio).
