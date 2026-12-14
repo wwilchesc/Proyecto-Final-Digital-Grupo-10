@@ -14,8 +14,8 @@ FAMILY := GW1N-9C
 BOTONES ?= 0
 CICLOS  ?= 2000000
 
-# Motor del juego (fuente única en el Grupo 5; no se copia)
-G5_DIR := ../../grupo5-juego-menu/firmware
+# Motor del juego: copia del Grupo 5 en firmware/motor-g5 (ver motor-g5/LEEME.md)
+G5_DIR := firmware/motor-g5
 G5_SRC := $(addprefix $(G5_DIR)/,console.c controls.c maze.c snake.c draw.c services.c platform.c)
 
 # EEPROM I2C del Grupo 1 (fuente única en su carpeta, como el motor del Grupo 5)

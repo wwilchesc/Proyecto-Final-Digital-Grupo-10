@@ -1,12 +1,13 @@
 #!/bin/bash
 # build_firmware.sh : compila firmware/main.c + motor del Grupo 5 y genera soc/firmware.hex
-#   - motor de juego: ../../grupo5-juego-menu/firmware desde soc/ (fuente única, no se copia)
+#   - motor de juego: copia del Grupo 5 en firmware/motor-g5/ (origen: grupo5-juego-menu/firmware,
+#     commit e537320). La copia se modifica aquí (seguidores de PAC-MAN); ver motor-g5/LEEME.md
 #   - 8192 palabras de 32 bits (una por línea), que carga Memory.v con $readmemh
 #   - ejecutar desde WSL:  bash firmware/build_firmware.sh   (dentro de soc/)
 set -e
 cd "$(dirname "$0")/.."
 PREFIX=riscv64-unknown-elf
-G5=../../grupo5-juego-menu/firmware
+G5=firmware/motor-g5
 G1=../../grupo1-memoria-externa/integracion/firmware   # i2c_eeprom.h (Grupo 1)
 mkdir -p build
 
