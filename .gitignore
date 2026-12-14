@@ -6,3 +6,10 @@ build/
 *.o
 *.elf
 .DS_Store
+
+# Paquete de integración (no se versiona)
+grupo6-inicio-integracion/fragmentos/
+grupo6-inicio-integracion/fragmentos.zip
+
+# Logs de Archify: contienen rutas locales (no se versionan)
+grupo6-inicio-integracion/.archify/**/finalize.log
