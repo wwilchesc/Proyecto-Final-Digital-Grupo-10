@@ -58,7 +58,8 @@ module hub75_control (
                      S_LAT0  = 4'd6,
                      S_ADDR  = 4'd7,
                      S_SHOW  = 4'd8,
-                     S_BLANK = 4'd9;
+                     S_BLANK = 4'd9,
+                     S_CLK2  = 4'd10;   // 2do ciclo de CLK=1 (pulso más largo)
 
     reg [3:0] state;
     reg [3:0] next_state;
@@ -107,8 +108,14 @@ module hub75_control (
                 next_state   = S_CLK1;
             end
 
-            // T4: baja CLK_P (pulso de un ciclo)
+            // T4: CLK_P sigue en 1 un ciclo más (pulso de 2 ciclos: el panel lee mejor)
             S_CLK1: begin
+                hub_clk_next = 1'b1;
+                next_state   = S_CLK2;
+            end
+
+            // T4b: baja CLK_P
+            S_CLK2: begin
                 hub_clk_next = 1'b0;
                 next_state   = S_CLK0;
             end
