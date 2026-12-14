@@ -61,14 +61,21 @@ static Sample read_joysticks(void) {
 static int iabs(int v) { return v < 0 ? -v : v; }
 
 /* Dirección del joystick 1 para la brújula. Dentro de la zona muerta conserva la anterior. */
+/* La imagen se gira 90 grados en sentido contrario (ver present()). La palanca
+ * tiene que girar igual para que se mueva hacia donde se ve en pantalla:
+ * a la derecha -> derecha de la pantalla; arriba -> arriba de la pantalla. */
+static uint8_t stick_to_game_dir(int dx, int dy) {
+    if (iabs(dx) > iabs(dy))
+        return (uint8_t)(dx > 0 ? DIR_DOWN : DIR_UP);
+    return (uint8_t)(dy < 0 ? DIR_RIGHT : DIR_LEFT);
+}
+
 static uint8_t direction_of(const Sample *s, uint8_t previous) {
     int dx = (int)s->x[0] - (int)JOYSTICK_CENTER;
     int dy = (int)s->y[0] - (int)JOYSTICK_CENTER;
     if (iabs(dx) <= (int)JOYSTICK_DEADZONE && iabs(dy) <= (int)JOYSTICK_DEADZONE)
         return previous;
-    if (iabs(dx) > iabs(dy))
-        return (uint8_t)(dx < 0 ? DIR_LEFT : DIR_RIGHT);
-    return (uint8_t)(dy < 0 ? DIR_UP : DIR_DOWN);
+    return stick_to_game_dir(dx, dy);
 }
 
 /* ¿Hay alguna actividad en los joysticks? Sirve para salir del splash. */
@@ -88,12 +95,14 @@ static uint8_t j1_direction_or_neutral(const Sample *s) {
     int dy = (int)s->y[0] - (int)JOYSTICK_CENTER;
     if (iabs(dx) <= (int)JOYSTICK_DEADZONE && iabs(dy) <= (int)JOYSTICK_DEADZONE)
         return 4u;
-    if (iabs(dx) > iabs(dy))
-        return (uint8_t)(dx < 0 ? DIR_LEFT : DIR_RIGHT);
-    return (uint8_t)(dy < 0 ? DIR_UP : DIR_DOWN);
+    return stick_to_game_dir(dx, dy);
 }
 
 static uint8_t j1_prev = 4u;
+
+static int clamp10(int v) {
+    return v < 0 ? 0 : (v > 1023 ? 1023 : v);
+}
 
 static JoystickInput make_input(const Sample *s, const Console *c) {
     JoystickInput in;
@@ -103,9 +112,15 @@ static JoystickInput make_input(const Sample *s, const Console *c) {
     int vertical_edge = (now != j1_prev) && (now == DIR_UP || now == DIR_DOWN);
     j1_prev = now;
 
+    /* El motor del Grupo 5 interpreta los ejes en coordenadas del juego, y la
+     * imagen se muestra girada 90 grados en sentido contrario (present()). Se
+     * giran los ejes igual para que la palanca siga lo que se ve en pantalla:
+     * x' = 512 - (y - 512), y' = 512 + (x - 512). */
     for (i = 0; i < 2; ++i) {
-        in.x[i] = s->x[i];
-        in.y[i] = s->y[i];
+        int cx = (int)s->x[i] - 512;
+        int cy = (int)s->y[i] - 512;
+        in.x[i] = (uint16_t)clamp10(512 - cy);
+        in.y[i] = (uint16_t)clamp10(512 + cx);
     }
     in.buttons = s->buttons;
     /* En el menú, pulsar ambos botones no debe iniciar un juego. */
@@ -165,10 +180,15 @@ static void play_event(const Console *c) {
     }
 }
 
+/* Gira la imagen 90 grados en sentido contrario a las manecillas del reloj al
+ * copiarla al framebuffer del panel (el panel está montado girado).
+ * Pixel (X,Y) del panel = pixel (x=63-Y, y=X) del juego. */
 static void present(void) {
-    unsigned i;
-    for (i = 0; i < SCREEN_W * SCREEN_H; ++i)
-        HUB75_FB[i] = (uint32_t)(frame[i] & 0x7u);
+    unsigned X, Y;
+    for (Y = 0; Y < SCREEN_H; ++Y)
+        for (X = 0; X < SCREEN_W; ++X)
+            HUB75_FB[Y * SCREEN_W + X] =
+                (uint32_t)(frame[X * SCREEN_W + (SCREEN_W - 1u - Y)] & 0x7u);
 }
 
 static void tick_delay(void) {
