@@ -90,10 +90,11 @@ IO_PORT "i2c_scl" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC  "i2c_sda" 32;
 IO_PORT "i2c_sda" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 
-// ---- Audio I2S (Grupo 3) -> MAX98357A. BCLK pasa del 35 al 38: el 35 es la fila D de la pantalla ----
-IO_LOC "audio_bclk" 38;
-IO_PORT "audio_bclk" IO_TYPE=LVCMOS33;
+// ---- Audio I2S (Grupo 3) -> MAX98357A. Pines elegidos para cableado cómodo:
+//      LRCK = 36, BCLK = 37, DIN = 38. (El 35 es la fila D de la pantalla.) ----
 IO_LOC "audio_lrck" 36;
 IO_PORT "audio_lrck" IO_TYPE=LVCMOS33;
-IO_LOC "audio_sdin" 37;
+IO_LOC "audio_bclk" 37;
+IO_PORT "audio_bclk" IO_TYPE=LVCMOS33;
+IO_LOC "audio_sdin" 38;
 IO_PORT "audio_sdin" IO_TYPE=LVCMOS33;
