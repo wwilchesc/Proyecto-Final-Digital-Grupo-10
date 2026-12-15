@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1120" viewBox="0 0 1680 1120" role="img" aria-labelledby="title desc">
+<title id="title">G4 — Datapath RGB111</title><desc id="desc">Arquitectura RTL del datapath: contadores, comparadores, generación de direcciones, selección de bits RGB y registros de salida.</desc>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14243a"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#50647a"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#08766c"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a85c0b"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7545b5"/></marker>
+</defs>
+<rect width="1680" height="1120" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="40" y="40" font-size="15" font-weight="700" fill="#08766c" text-anchor="start">G4  /  ELECTRÓNICA DIGITAL 1  /  HUB75E</text>
+<text x="40" y="83" font-size="34" font-weight="700" fill="#14243a" text-anchor="start">Camino de datos · hub75_datapath</text>
+<text x="40" y="113" font-size="17" font-weight="400" fill="#50647a" text-anchor="start">Configuración G4: COLS=64 · HALF_ROWS=32 · PLANES=1 · PW=1 · T_BASE=1024 · TIMER_W=16</text>
+<text x="1640" y="44" font-size="16" font-weight="700" fill="#50647a" text-anchor="end">01 / 02</text>
+<rect x="40" y="145" width="1000" height="825" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="1060" y="145" width="580" height="825" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="60" y="178" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="start">A. CONTADORES Y CONDICIONES</text>
+<text x="1080" y="178" font-size="19" font-weight="700" fill="#08766c" text-anchor="start">B. DIRECCIONES Y DATOS DE SALIDA</text>
+<text x="60" y="205" font-size="14" font-weight="700" fill="#a85c0b" text-anchor="start">Órdenes desde la FSM</text>
+<text x="827" y="205" font-size="14" font-weight="700" fill="#7545b5" text-anchor="start">Condiciones hacia FSM</text>
+<rect x="55" y="230" width="970" height="160" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="68" y="255" font-size="15" font-weight="700" fill="#14243a" text-anchor="start">COL · 6 bits</text>
+<text x="70" y="289" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">clr_col</text>
+<text x="70" y="313" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">inc_col</text>
+<path d="M180,284 L210,284" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M180,308 L210,308" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<rect x="210" y="262" width="205" height="80" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="312.5" y="287" font-size="17" font-weight="700" fill="#a85c0b" text-anchor="middle">Selección de D</text>
+<text x="312.5" y="311" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">clr → 0; inc → Q+1</text>
+<text x="312.5" y="330" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">sin orden → Q</text>
+<path d="M415,302 L482,302" fill="none" stroke="#14243a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ink)"/>
+<text x="449" y="293" font-size="13" font-weight="400" fill="#50647a" text-anchor="middle">6 b</text>
+<rect x="482" y="262" width="166" height="80" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="565.0" y="287" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">col[5:0]</text>
+<text x="565.0" y="311" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Registro ↑ clk</text>
+<text x="565.0" y="330" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">rst → 0</text>
+<path d="M648,302 L724,302" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<circle cx="679" cy="302" r="3.5" fill="#1d4ed8"/>
+<text x="681" y="292" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">Q</text>
+<path d="M679,302 L679,364 L315,364 L315,342" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="550" y="380" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="middle">Q realimentado (retención / incremento)</text>
+<rect x="724" y="262" width="122" height="80" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="785.0" y="287" font-size="15" font-weight="700" fill="#7545b5" text-anchor="middle">Comparador</text>
+<text x="785.0" y="311" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Q == 63</text>
+<path d="M846,302 L1010,302" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="926" y="291" font-size="14" font-weight="700" fill="#7545b5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">col_last</text>
+<text x="655" y="252" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="start">net: col[5:0]</text>
+<rect x="55" y="407" width="970" height="160" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="68" y="432" font-size="15" font-weight="700" fill="#14243a" text-anchor="start">ROW · 5 bits</text>
+<text x="70" y="466" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">clr_row</text>
+<text x="70" y="490" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">inc_row</text>
+<path d="M180,461 L210,461" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M180,485 L210,485" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<rect x="210" y="439" width="205" height="80" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="312.5" y="464" font-size="17" font-weight="700" fill="#a85c0b" text-anchor="middle">Selección de D</text>
+<text x="312.5" y="488" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">clr → 0; inc → Q+1</text>
+<text x="312.5" y="507" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">sin orden → Q</text>
+<path d="M415,479 L482,479" fill="none" stroke="#14243a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ink)"/>
+<text x="449" y="470" font-size="13" font-weight="400" fill="#50647a" text-anchor="middle">5 b</text>
+<rect x="482" y="439" width="166" height="80" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="565.0" y="464" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">row[4:0]</text>
+<text x="565.0" y="488" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Registro ↑ clk</text>
+<text x="565.0" y="507" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">rst → 0</text>
+<path d="M648,479 L724,479" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<circle cx="679" cy="479" r="3.5" fill="#1d4ed8"/>
+<text x="681" y="469" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">Q</text>
+<path d="M679,479 L679,541 L315,541 L315,519" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="550" y="557" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="middle">Q realimentado (retención / incremento)</text>
+<rect x="724" y="439" width="122" height="80" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="785.0" y="464" font-size="15" font-weight="700" fill="#7545b5" text-anchor="middle">Comparador</text>
+<text x="785.0" y="488" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Q == 31</text>
+<path d="M846,479 L1010,479" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="926" y="468" font-size="14" font-weight="700" fill="#7545b5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">row_last</text>
+<text x="655" y="429" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="start">net: row[4:0]</text>
+<rect x="55" y="584" width="970" height="160" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="68" y="609" font-size="15" font-weight="700" fill="#14243a" text-anchor="start">PLANE · 1 bit</text>
+<text x="70" y="643" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">clr_plane</text>
+<text x="70" y="667" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">inc_plane</text>
+<path d="M180,638 L210,638" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M180,662 L210,662" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<rect x="210" y="616" width="205" height="80" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="312.5" y="641" font-size="17" font-weight="700" fill="#a85c0b" text-anchor="middle">Selección de D</text>
+<text x="312.5" y="665" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">clr → 0; inc → Q+1</text>
+<text x="312.5" y="684" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">sin orden → Q</text>
+<path d="M415,656 L482,656" fill="none" stroke="#14243a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ink)"/>
+<text x="449" y="647" font-size="13" font-weight="400" fill="#50647a" text-anchor="middle">1 b</text>
+<rect x="482" y="616" width="166" height="80" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="565.0" y="641" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">plane[0:0]</text>
+<text x="565.0" y="665" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Registro ↑ clk</text>
+<text x="565.0" y="684" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">rst → 0</text>
+<path d="M648,656 L724,656" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<circle cx="679" cy="656" r="3.5" fill="#1d4ed8"/>
+<text x="681" y="646" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">Q</text>
+<path d="M679,656 L679,718 L315,718 L315,696" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="550" y="734" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="middle">Q realimentado (retención / incremento)</text>
+<rect x="724" y="616" width="122" height="80" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="785.0" y="641" font-size="15" font-weight="700" fill="#7545b5" text-anchor="middle">Comparador</text>
+<text x="785.0" y="665" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Q == 0</text>
+<path d="M846,656 L1010,656" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="926" y="645" font-size="14" font-weight="700" fill="#7545b5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">plane_last</text>
+<text x="655" y="606" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="start">net: plane[0:0]</text>
+<rect x="55" y="761" width="970" height="160" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="68" y="786" font-size="15" font-weight="700" fill="#14243a" text-anchor="start">TIMER · 16 bits</text>
+<text x="70" y="820" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">clr_timer</text>
+<text x="70" y="844" font-size="15" font-weight="600" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">inc_timer</text>
+<path d="M180,815 L210,815" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M180,839 L210,839" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<rect x="210" y="793" width="205" height="80" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="312.5" y="818" font-size="17" font-weight="700" fill="#a85c0b" text-anchor="middle">Selección de D</text>
+<text x="312.5" y="842" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">clr → 0; inc → Q+1</text>
+<text x="312.5" y="861" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">sin orden → Q</text>
+<path d="M415,833 L482,833" fill="none" stroke="#14243a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-ink)"/>
+<text x="449" y="824" font-size="13" font-weight="400" fill="#50647a" text-anchor="middle">16 b</text>
+<rect x="482" y="793" width="166" height="80" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="565.0" y="818" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">timer[15:0]</text>
+<text x="565.0" y="842" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Registro ↑ clk</text>
+<text x="565.0" y="861" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">rst → 0</text>
+<path d="M648,833 L724,833" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<circle cx="679" cy="833" r="3.5" fill="#1d4ed8"/>
+<text x="681" y="823" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">Q</text>
+<path d="M679,833 L679,895 L315,895 L315,873" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="550" y="911" font-size="13" font-weight="400" fill="#1d4ed8" text-anchor="middle">Q realimentado (retención / incremento)</text>
+<rect x="724" y="793" width="122" height="80" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="785.0" y="818" font-size="15" font-weight="700" fill="#7545b5" text-anchor="middle">Comparador</text>
+<text x="785.0" y="842" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Q == t_limit</text>
+<path d="M846,833 L1010,833" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="926" y="822" font-size="14" font-weight="700" fill="#7545b5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">timer_done</text>
+<text x="720" y="784" font-size="12" font-weight="600" fill="#7545b5" text-anchor="start">t_limit = T_BASE &lt;&lt; plane</text>
+<text x="1080" y="211" font-size="16" font-weight="700" fill="#14243a" text-anchor="start">Direcciones de lectura (combinacional)</text>
+<rect x="1080" y="232" width="170" height="62" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1165.0" y="257" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">Nets internos</text>
+<text x="1165.0" y="281" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">row[4:0], col[5:0]</text>
+<path d="M1250,263 L1275,263" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<rect x="1275" y="222" width="345" height="100" rx="8" fill="#e9f8f4" stroke="#08766c" stroke-width="1.7"/>
+<text x="1447.5" y="247" font-size="17" font-weight="700" fill="#08766c" text-anchor="middle">Concatenación</text>
+<text x="1447.5" y="271" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">top = {1'b0, row, col}</text>
+<text x="1447.5" y="290" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">bot = {1'b1, row, col}</text>
+<path d="M1447,322 L1447,342" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<text x="1447" y="362" font-size="14" font-weight="600" fill="#08766c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">fb_addr_top[11:0] · fb_addr_bot[11:0]</text>
+<text x="1447" y="383" font-size="14" font-weight="400" fill="#50647a" text-anchor="middle">→ framebuffer (fuera del datapath)</text>
+<path d="M1080,405 L1620,405" fill="none" stroke="#50647a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1080" y="433" font-size="16" font-weight="700" fill="#14243a" text-anchor="start">Selección y registro de color</text>
+<text x="1080" y="459" font-size="15" font-weight="600" fill="#08766c" text-anchor="start" font-family="DejaVu Sans Mono, monospace">pix_top[23:0], pix_bot[23:0]</text>
+<text x="1080" y="480" font-size="13" font-weight="400" fill="#50647a" text-anchor="start">Desde adaptador RGB111 → RGB888 (fuera del bloque)</text>
+<path d="M1350,489 L1350,509" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="1130" y="510" width="440" height="89" rx="8" fill="#e9f8f4" stroke="#08766c" stroke-width="1.7"/>
+<text x="1350.0" y="535" font-size="17" font-weight="700" fill="#08766c" text-anchor="middle">Selección de 6 bits RGB</text>
+<text x="1350.0" y="559" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">R = pix[16+plane] · G = pix[8+plane]</text>
+<text x="1350.0" y="578" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">B = pix[plane] · plane[0] = 0 en G4</text>
+<path d="M1350,599 L1350,620" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<text x="1360" y="615" font-size="13" font-weight="400" fill="#08766c" text-anchor="start">6 bits</text>
+<rect x="1130" y="621" width="440" height="88" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1350.0" y="646" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">Registro RGB · 6 × 1 bit</text>
+<text x="1350.0" y="670" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">r1, g1, b1, r2, g2, b2</text>
+<text x="1350.0" y="689" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">↑ clk · rst → 0 · load_rgb habilita carga</text>
+<text x="1125" y="660" font-size="12" font-weight="700" fill="#a85c0b" text-anchor="end" font-family="DejaVu Sans Mono, monospace">load_rgb</text>
+<path d="M1080,669 L1130,669" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M1350,709 L1350,730" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<text x="1350" y="750" font-size="15" font-weight="700" fill="#08766c" text-anchor="middle">→ PANEL: R1 G1 B1 R2 G2 B2</text>
+<path d="M1080,775 L1620,775" fill="none" stroke="#50647a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1080" y="802" font-size="16" font-weight="700" fill="#14243a" text-anchor="start">Dirección física de filas A–E</text>
+<rect x="1080" y="824" width="145" height="66" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1152.5" y="849" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="middle">row[4:0]</text>
+<text x="1152.5" y="873" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">net interno</text>
+<path d="M1225,857 L1280,857" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<rect x="1280" y="818" width="340" height="80" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1450.0" y="843" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">Registro addr[4:0]</text>
+<text x="1450.0" y="867" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">↑ clk · rst → 0</text>
+<text x="1450.0" y="886" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">load_addr habilita carga</text>
+<text x="1280" y="918" font-size="13" font-weight="700" fill="#a85c0b" text-anchor="start" font-family="DejaVu Sans Mono, monospace">load_addr</text>
+<path d="M1350,912 L1350,898" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<path d="M1530,898 L1530,925" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<text x="1530" y="947" font-size="14" font-weight="700" fill="#08766c" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">→ hub_addr[4:0]</text>
+<rect x="40" y="990" width="1600" height="88" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="60" y="1016" font-size="15" font-weight="600" fill="#14243a" text-anchor="start">Reloj y reset comunes: clk = 27 MHz nominal; rst síncrono activo alto. Todos los registros retienen su valor si no reciben orden.</text>
+<text x="60" y="1040" font-size="15" font-weight="400" fill="#50647a" text-anchor="start">G4: plane permanece en 0, plane_last = 1; t_limit = 1024. Las etiquetas “net” representan conexiones internas del mismo nombre.</text>
+<text x="60" y="1064" font-size="15" font-weight="400" fill="#50647a" text-anchor="start">39 bits de registros descritos en el datapath (6+5+1+16+6+5). No incluye RAM ni control; la síntesis puede optimizarlos.</text>
+<text x="40" y="1100" font-size="13" font-weight="400" fill="#50647a" text-anchor="start">Fuente: grupo4-pantalla/integracion_mmio/rtl/hub75_datapath.v · parámetros de perip_hub75.v · reconstrucción a partir del RTL</text>
+</g></svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1100" viewBox="0 0 1680 1100" role="img" aria-labelledby="title desc">
+<title id="title">G4 — Unidad de control HUB75E</title><desc id="desc">Estructura de la FSM con lógica combinacional, registro de estado, registros CLK LAT OE y generación combinacional de frame_done.</desc>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#14243a"/></marker>
+<marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#50647a"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#08766c"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#a85c0b"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7545b5"/></marker>
+</defs>
+<rect width="1680" height="1100" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="40" y="40" font-size="15" font-weight="700" fill="#08766c" text-anchor="start">G4  /  ELECTRÓNICA DIGITAL 1  /  HUB75E</text>
+<text x="40" y="83" font-size="34" font-weight="700" fill="#14243a" text-anchor="start">Unidad de control · hub75_control</text>
+<text x="40" y="113" font-size="17" font-weight="400" fill="#50647a" text-anchor="start">FSM de barrido de 10 estados · codificación binaria de 4 bits en RTL · reloj común de 27 MHz</text>
+<text x="1640" y="44" font-size="16" font-weight="700" fill="#50647a" text-anchor="end">02 / 02</text>
+<rect x="40" y="145" width="1600" height="600" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="65" y="181" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="start">A. ESTRUCTURA RTL DEL CONTROLADOR</text>
+<rect x="355" y="255" width="480" height="230" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="595.0" y="280" font-size="21" font-weight="700" fill="#a85c0b" text-anchor="middle">Lógica combinacional de control</text>
+<text x="595.0" y="304" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">case (state) + condiciones del datapath</text>
+<text x="595.0" y="323" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Calcula next_state y órdenes</text>
+<text x="595.0" y="342" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Calcula hub_clk_next, hub_lat_next, hub_oe_next</text>
+<text x="595.0" y="361" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Por defecto: estado y pines se conservan</text>
+<text x="595.0" y="380" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Órdenes inactivas por defecto</text>
+<rect x="65" y="255" width="230" height="170" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="180.0" y="280" font-size="18" font-weight="700" fill="#7545b5" text-anchor="middle">Desde el datapath</text>
+<text x="180.0" y="304" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">col_last</text>
+<text x="180.0" y="323" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">row_last</text>
+<text x="180.0" y="342" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">plane_last</text>
+<text x="180.0" y="361" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">timer_done</text>
+<path d="M295,340 L355,340" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="325" y="329" font-size="13" font-weight="600" fill="#7545b5" text-anchor="middle">4 × 1 b</text>
+<path d="M590,255 L590,216 L1080,216" fill="none" stroke="#a85c0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<text x="820" y="205" font-size="15" font-weight="700" fill="#a85c0b" text-anchor="middle">10 órdenes combinacionales · 1 bit c/u</text>
+<rect x="1080" y="190" width="535" height="164" rx="8" fill="#fff4e5" stroke="#a85c0b" stroke-width="1.7"/>
+<text x="1347.5" y="215" font-size="19" font-weight="700" fill="#a85c0b" text-anchor="middle">Hacia el datapath</text>
+<text x="1347.5" y="239" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">load_rgb · load_addr</text>
+<text x="1347.5" y="258" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">inc_col · clr_col · inc_row · clr_row</text>
+<text x="1347.5" y="277" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">inc_plane · clr_plane · inc_timer · clr_timer</text>
+<text x="1347.5" y="296" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">Las órdenes se consumen al flanco de clk</text>
+<rect x="920" y="400" width="300" height="104" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1070.0" y="425" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">Registro state[3:0]</text>
+<text x="1070.0" y="449" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">↑ clk · rst → S_READ (0)</text>
+<text x="1070.0" y="468" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">D = next_state[3:0]</text>
+<path d="M835,415 L920,415" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="875" y="401" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">4 b</text>
+<path d="M1070,504 L1070,535 L595,535 L595,485" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="800" y="526" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">state[3:0] · realimentación</text>
+<circle cx="1070" cy="535" r="3.5" fill="#1d4ed8"/>
+<text x="1085" y="554" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start" font-family="DejaVu Sans Mono, monospace">state[3:0] (net)</text>
+<rect x="920" y="582" width="300" height="115" rx="8" fill="#edf4ff" stroke="#1d4ed8" stroke-width="1.7"/>
+<text x="1070.0" y="607" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">Registros de pines</text>
+<text x="1070.0" y="631" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">hub_clk · hub_lat · hub_oe</text>
+<text x="1070.0" y="650" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">↑ clk · rst → 0, 0, 1</text>
+<text x="1070.0" y="669" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">D = respectivos *_next</text>
+<path d="M835,455 L865,455 L865,613 L920,613" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="879" y="577" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="start">3 b</text>
+<path d="M1070,697 L1070,724 L490,724 L490,485" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<text x="740" y="713" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="middle">Realimentación de CLK, LAT, OE · conservación</text>
+<path d="M1220,635 L1280,635" fill="none" stroke="#08766c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect x="1280" y="576" width="335" height="115" rx="8" fill="#e9f8f4" stroke="#08766c" stroke-width="1.7"/>
+<text x="1447.5" y="601" font-size="18" font-weight="700" fill="#08766c" text-anchor="middle">Salidas registradas</text>
+<text x="1447.5" y="625" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">hub_clk · hub_lat → panel</text>
+<text x="1447.5" y="644" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">hub_oe → hub_oe_core</text>
+<text x="1447.5" y="663" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">OE físico se protege en MMIO</text>
+<rect x="65" y="500" width="330" height="166" rx="8" fill="#f4effb" stroke="#7545b5" stroke-width="1.7"/>
+<text x="230.0" y="525" font-size="17" font-weight="700" fill="#7545b5" text-anchor="middle">Fin de barrido (combinacional)</text>
+<text x="230.0" y="549" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">state == S_BLANK</text>
+<text x="230.0" y="568" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">AND row_last AND plane_last</text>
+<text x="230.0" y="587" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">frame_done = 1 en T14</text>
+<text x="230.0" y="606" font-size="14" font-weight="400" fill="#14243a" text-anchor="middle">No depende de BUSY</text>
+<path d="M180,425 L180,500" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="190" y="460" font-size="13" font-weight="400" fill="#7545b5" text-anchor="start">row_last, plane_last</text>
+<text x="80" y="488" font-size="13" font-weight="600" fill="#1d4ed8" text-anchor="start" font-family="DejaVu Sans Mono, monospace">state[3:0] (net)</text>
+<path d="M337,473 L337,500" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-blue)"/>
+<path d="M230,666 L230,692" fill="none" stroke="#7545b5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-purple)"/>
+<text x="230" y="716" font-size="15" font-weight="700" fill="#7545b5" text-anchor="middle">frame_done → control MMIO</text>
+<text x="925" y="381" font-size="14" font-weight="600" fill="#50647a" text-anchor="start">clk, rst comunes a ambos registros</text>
+<rect x="40" y="765" width="1600" height="278" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="65" y="798" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="start">B. SECUENCIA DE TRANSFERENCIAS (RESUMEN DE T1–T14)</text>
+<text x="65" y="827" font-size="17" font-weight="700" fill="#08766c" text-anchor="start">Carga de columnas</text>
+<text x="65" y="852" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T1 · S_READ</text>
+<text x="65" y="868" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">→ S_WAIT; lectura RAM</text>
+<text x="65" y="888" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T2 · S_WAIT</text>
+<text x="65" y="904" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">load_rgb → S_BITS</text>
+<text x="65" y="924" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T3 · S_BITS</text>
+<text x="65" y="940" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">CLK ← 1 → S_CLK1</text>
+<text x="65" y="960" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T4 · S_CLK1</text>
+<text x="65" y="976" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">CLK ← 0 → S_CLK0</text>
+<text x="65" y="996" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T5 · S_CLK0 / ¬col_last</text>
+<text x="65" y="1012" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">inc_col → S_READ</text>
+<text x="590" y="827" font-size="17" font-weight="700" fill="#08766c" text-anchor="start">Captura e iluminación</text>
+<text x="590" y="852" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T6 · S_CLK0 / col_last</text>
+<text x="590" y="868" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">LAT ← 1, OE ← 1 → S_LAT1</text>
+<text x="590" y="888" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T7 · S_LAT1</text>
+<text x="590" y="904" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">LAT ← 0, clr_col → S_LAT0</text>
+<text x="590" y="924" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T8 · S_LAT0</text>
+<text x="590" y="940" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">load_addr → S_ADDR</text>
+<text x="590" y="960" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T9 · S_ADDR</text>
+<text x="590" y="976" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">OE ← 0, clr_timer → S_SHOW</text>
+<text x="590" y="996" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T10/T11 · S_SHOW</text>
+<text x="590" y="1012" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">¬timer_done: inc_timer; si no: OE ← 1 → S_BLANK</text>
+<text x="1110" y="827" font-size="17" font-weight="700" fill="#08766c" text-anchor="start">Avance del barrido</text>
+<text x="1110" y="852" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T12 · S_BLANK / ¬row_last</text>
+<text x="1110" y="868" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">inc_row, clr_col → S_READ</text>
+<text x="1110" y="888" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T13 · S_BLANK / row_last &amp; ¬plane_last</text>
+<text x="1110" y="904" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">inc_plane, clr_row, clr_col → S_READ</text>
+<text x="1110" y="924" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T14 · S_BLANK / row_last &amp; plane_last</text>
+<text x="1110" y="940" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">clr_plane, clr_row, clr_col → S_READ</text>
+<text x="1110" y="960" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">En G4, T13 no es alcanzable</text>
+<text x="1110" y="976" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">PLANES=1; plane_last=1 tras reset</text>
+<text x="1110" y="996" font-size="13" font-weight="700" fill="#14243a" text-anchor="start">T14 genera frame_done</text>
+<text x="1110" y="1012" font-size="12.5" font-weight="400" fill="#50647a" text-anchor="start">MMIO puede intercambiar bancos al flanco</text>
+<text x="40" y="1074" font-size="13" font-weight="400" fill="#50647a" text-anchor="start">Fuente: grupo4-pantalla/integracion_mmio/rtl/hub75_control.v · reconstrucción del RTL; no equivale a un diseño previo a la codificación.</text>
+</g></svg>
